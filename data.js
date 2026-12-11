@@ -47,10 +47,10 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/D%C3%BCsseldorf%2C_Weihnachtsmarkt_vor_dem_Rathaus%2C_Dezember_2022.jpg/500px-D%C3%BCsseldorf%2C_Weihnachtsmarkt_vor_dem_Rathaus%2C_Dezember_2022.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2807%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2807%29.jpg",
     "door": "Kürschner",
     "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Weihnachtsmarkt_vor_dem_Rathaus,_Dezember_2022.jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(07).jpg",
     "soort": "plek"
    }
   },
@@ -74,10 +74,10 @@ const DATA = {
    "zeker": true,
    "reserveren": "Niet nodig: kaartjes aan de kassa of vooraf online via https://duesseldorf-riesenrad.ticket.io/",
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2809%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2809%29.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2808%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2808%29.jpg",
     "door": "Kürschner",
     "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(09).jpg",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(08).jpg",
     "soort": "plek"
    }
   },
@@ -101,10 +101,10 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/D%C3%BCsseldorf%2C_Schadowplatz%2C_Enzi-B%C3%A4nke%2C_1._April_2014_%281%29.jpg/500px-D%C3%BCsseldorf%2C_Schadowplatz%2C_Enzi-B%C3%A4nke%2C_1._April_2014_%281%29.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/D%C3%BCsseltreff%2C_Weihnachtsmarkt_D%C3%BCsseldorf%2C_Dezember_2024.jpg/500px-D%C3%BCsseltreff%2C_Weihnachtsmarkt_D%C3%BCsseldorf%2C_Dezember_2024.jpg",
     "door": "Kürschner",
-    "licentie": "Public domain",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Schadowplatz,_Enzi-B%C3%A4nke,_1._April_2014_(1).jpg",
+    "licentie": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseltreff,_Weihnachtsmarkt_D%C3%BCsseldorf,_Dezember_2024.jpg",
     "soort": "plek"
    }
   },
@@ -128,10 +128,10 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/K%C3%B6-Bogen_D%C3%BCsseldorf_2022.jpg/500px-K%C3%B6-Bogen_D%C3%BCsseldorf_2022.jpg",
-    "door": "Choinowski",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:K%C3%B6-Bogen_D%C3%BCsseldorf_2022.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2026.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2026.jpg",
+    "door": "Kürschner",
+    "licentie": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2026.jpg",
     "soort": "plek"
    }
   },
@@ -391,10 +391,10 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Weihnachtsmarkt_der_D%C3%BCsseldorfer_Altstadt.jpg/500px-Weihnachtsmarkt_der_D%C3%BCsseldorfer_Altstadt.jpg",
-    "door": "Noebse",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_der_D%C3%BCsseldorfer_Altstadt.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2811%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2811%29.jpg",
+    "door": "Kürschner",
+    "licentie": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(11).jpg",
     "soort": "plek"
    }
   },
@@ -418,10 +418,10 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Dreischeibenhaus-Schauspielhaus-D%C3%BCsseldorf-Hainbuchen-Hecke-K%C3%B6bogen-II-2026.jpg/500px-Dreischeibenhaus-Schauspielhaus-D%C3%BCsseldorf-Hainbuchen-Hecke-K%C3%B6bogen-II-2026.jpg",
-    "door": "Tuxyso",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Dreischeibenhaus-Schauspielhaus-D%C3%BCsseldorf-Hainbuchen-Hecke-K%C3%B6bogen-II-2026.jpg",
+    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2806%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2806%29.jpg",
+    "door": "Kürschner",
+    "licentie": "CC0",
+    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(06).jpg",
     "soort": "plek"
    }
   },
