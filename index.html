@@ -328,7 +328,7 @@ document.addEventListener("click", e => {
   const pid = b.dataset.wegfoto, id = b.dataset.id;
   wegFoto(x => { x.fotos[pid] = (x.fotos[pid] || []).filter(i => i !== id); }, id);
 });
-const sfeer = p => p.foto ? `<a class="sfeer" href="${esc(p.foto.pagina)}" target="_blank" rel="noopener"><img src="${esc(p.foto.url)}" alt="" loading="lazy"><small>Sfeerfoto: ${esc(p.foto.door)} · ${esc(p.foto.licentie)} · Wikimedia</small></a>` : "";
+const sfeer = p => p.foto ? `<a class="sfeer" href="${esc(p.foto.pagina)}" target="_blank" rel="noopener"><img src="${esc(p.foto.url)}" alt="" loading="lazy"><small>${p.foto.soort === "straat" ? "De straat" : "Sfeerfoto"}: ${esc(p.foto.door)} · ${esc(p.foto.licentie)} · Wikimedia</small></a>` : "";
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-fotoplek]"); if (!b) return;
   const pid = b.dataset.fotoplek;
