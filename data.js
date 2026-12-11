@@ -153,7 +153,11 @@ const DATA = {
    "info": "De chique markt van de Kö: witte glazen containers en hutten met pop-upstores van merken en ontwerpers, onder de verlichte bomenrij en de lichtkoepel over de Kö-brug. Hier drink je naast Glühwein ook champagne; de keuken doet regionale specialiteiten in moderne vorm.",
    "web": "https://koenigsallee-duesseldorf.de/vorschau-auf-the-winter-village/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/winterdorp.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "liebe-das-leben-christmas-lounge",
@@ -173,7 +177,11 @@ const DATA = {
    "info": "Hippe winterlounge met tipi's, vuurschaal voor marshmallows en op vr 11 en za 12 dec DJ Aleksandra. Drink Hot Aperol, Hot Gin Tonic, Hot Espresso Martini of Schlüssel Alt, en eet truffelfriet, eendenworst in brioche (Brasserie Stadthaus), pita van Der Kurve, empanadas/steaksandwich van foodtruck Milonga of raclette op Bulle-brood.",
    "web": "https://www.liebedaslebendus.de/winter",
    "zeker": true,
-   "reserveren": "Tafels of een hele tipi via het online aanvraagformulier op de site (bedoeld voor kerstborrels); voor losse bezoekers niet nodig"
+   "reserveren": "Tafels of een hele tipi via het online aanvraagformulier op de site (bedoeld voor kerstborrels); voor losse bezoekers niet nodig",
+   "foto": {
+    "url": "sfeer/lounge.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "wintermarkt-philara-bulle",
@@ -193,7 +201,11 @@ const DATA = {
    "info": "Kleine buurtmarkt bij een kunstcollectie in een oude fabriek: Glühwein of alcoholvrije appelpunch, Belgische wafels, burgers en braadworst van Bulle en Belgische friet van Friterie Danielle, plus kramen met ambacht, sieraden en decoratie. Combineer met de jubileumtentoonstelling '10 Jahre Sammlung Philara' of 'Kaffee – Kuchen – Kunst' (koffie, taart en kunst) (za/zo 15:00).",
    "web": "https://www.philara.de/de/programm",
    "zeker": false,
-   "reserveren": "Niet voor de markt; 'Kaffee – Kuchen – Kunst' ter plekke of via de onlineshop van Philara"
+   "reserveren": "Niet voor de markt; 'Kaffee – Kuchen – Kunst' ter plekke of via de onlineshop van Philara",
+   "foto": {
+    "url": "sfeer/fabriekmarkt.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "weihnachtsmarkt-schloss-benrath",
@@ -233,7 +245,11 @@ const DATA = {
    "info": "Lunchen tussen de kramen: Japanse streetfood bij Maison Sando, sushi bij Purozushi of Furusato, goulash bij de Düsseldorfer Gulaschkanone Dauser of iets bij Loft's Marktrestaurant, en Franse koffie met gebak bij Pure Pastry. Neem mosterd, thee of kruiden mee als souvenir.",
    "web": "https://www.carlsplatz-markt.de",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/markthal.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "koe-on-ice-winterwelt",
@@ -320,7 +336,11 @@ const DATA = {
    "info": "De lokale tip: een kerstmarkt tussen de historische staalfabriekshallen van het Böhler-terrein, met elke dag livemuziek (o.a. New Life Gospel Choir en de Böhler Werkskapelle), Glühwein en winterse hapjes uit de kramen. Rustiger en minder toeristisch dan de binnenstad.",
    "web": "https://www.areal-boehler.de/weihnachtszauber",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/fabriekmarkt.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "altstadt-markt-flinger-strasse",
@@ -417,7 +437,11 @@ const DATA = {
    "info": "Bestel de Black Tan Tan Men (licht pittig, met zwarte sesampasta) of probeer Tsukemen, waarbij noedels en bouillon apart komen; gyoza of karaage erbij, en er is een aparte veganistische kaart. Open keuken in Japanse ramen-bar-stijl; op zaterdag staat er een rij, dus wees er rond 11:45 bij.",
    "web": "https://takezo.de",
    "zeker": false,
-   "reserveren": "Niet mogelijk in het weekend en op feestdagen (alleen doordeweeks), dus zaterdag aansluiten in de rij. Tel. +49 211 39022053."
+   "reserveren": "Niet mogelijk in het weekend en op feestdagen (alleen doordeweeks), dus zaterdag aansluiten in de rij. Tel. +49 211 39022053.",
+   "foto": {
+    "url": "sfeer/ramen.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "naniwa-noodles",
@@ -437,7 +461,11 @@ const DATA = {
    "info": "Klassieke noedelbar in Little Tokyo: kies Miso-, Shoyu- of Shio-ramen (de 'Chashu'-versie heeft extra buikspek, 'Tokusei' gefrituurd varkensvlees) of Tantan, met gyoza erbij. Een grote kom kost ca. €11,80–14,00, een kleine kom vanaf ca. €7,30.",
    "web": "https://noodle.naniwa.de",
    "zeker": true,
-   "reserveren": "Niet mogelijk ('Keine Reservierungen'), dus aansluiten in de rij. Tel. +49 211 161799."
+   "reserveren": "Niet mogelijk ('Keine Reservierungen'), dus aansluiten in de rij. Tel. +49 211 161799.",
+   "foto": {
+    "url": "sfeer/ramen.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "takumi-1st",
@@ -457,7 +485,11 @@ const DATA = {
    "info": "De allereerste Takumi (sinds 2007) serveert Sapporo-ramen: een stevige miso-varkensbouillon met golvende noedels uit Hokkaido, chashu en bamboescheuten. Neem de klassieke Miso Ramen en reken ook hier op een rij vóór opening.",
    "web": "https://www.brickny.com/deutsch/unsere-restaurants/takumi-1st-de/",
    "zeker": true,
-   "reserveren": "Niet mogelijk ('Keine Reservierungen möglich'), gewoon langskomen."
+   "reserveren": "Niet mogelijk ('Keine Reservierungen möglich'), gewoon langskomen.",
+   "foto": {
+    "url": "sfeer/ramen.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "las-campanitas",
@@ -477,7 +509,11 @@ const DATA = {
    "info": "Latijns-Amerikaans-Spaanse restobar met wijnbodega: deel een paar tapas zoals pimientos de Padrón, knoflookchampignons of nacho's (€6,50–12,50). Neem daarna lomo saltado, fajitas de pollo of pulpo a la brasa (hoofdgerechten €19,90–36,90) en als toetje crema catalana.",
    "web": "https://lascampanitas.de",
    "zeker": true,
-   "reserveren": "Ja, sterk aangeraden. Online via Zenchef (https://bookings.zenchef.com/results?rid=385145), tel. +49 211 15880871 of kontakt@lascampanitas.de. Op 11-12 was za 12-12 om 19:30 nog vrij voor 4 personen, maar 19:00 en 20:00 niet meer."
+   "reserveren": "Ja, sterk aangeraden. Online via Zenchef (https://bookings.zenchef.com/results?rid=385145), tel. +49 211 15880871 of kontakt@lascampanitas.de. Op 11-12 was za 12-12 om 19:30 nog vrij voor 4 personen, maar 19:00 en 20:00 niet meer.",
+   "foto": {
+    "url": "sfeer/tapas.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "palito",
@@ -497,7 +533,11 @@ const DATA = {
    "info": "Latino-restaurant met cocktailbar en een Josper-houtskoolgrill: bestel de sissende fajitas (bijv. Fajita Carne van Argentijns rund, €25,95) en het huisgebakken brood met aioli. Aan de bar: Mojito of Caipirinha (€12,95), Pisco Sour of Margarita (€13,95).",
    "web": "https://palito-duesseldorf.de",
    "zeker": true,
-   "reserveren": "Ja: online via https://reservation.gastronaut.ai/palito-duesseldorf of tel. +49 211 86933451 (info@palito-duesseldorf.de)."
+   "reserveren": "Ja: online via https://reservation.gastronaut.ai/palito-duesseldorf of tel. +49 211 86933451 (info@palito-duesseldorf.de).",
+   "foto": {
+    "url": "sfeer/tapas.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "el-lazo",
@@ -544,7 +584,11 @@ const DATA = {
    "info": "Het bekendste brouwhuis voor Altbier (het donkere bier van Düsseldorf) van de Altstadt, waar de Köbes (ober) ongevraagd steeds een vers Uerige Alt neerzet. Eet er iets eenvoudigs bij van de weekkaart, zoals goulash met een roggebroodje (Krüstchen met Röggelchen) (€9,40, do en zo) of op zaterdag erwtensoep met Eisbein (varkensschenkel) (€7,20).",
    "web": "https://www.uerige.de",
    "zeker": true,
-   "reserveren": "Het formulier op https://www.uerige.de/reservierung is pas voor groepen vanaf 6 personen, en voor de volgende dag kan het alleen telefonisch (+49 211 866990). Met z'n vieren gewoon binnenlopen."
+   "reserveren": "Het formulier op https://www.uerige.de/reservierung is pas voor groepen vanaf 6 personen, en voor de volgende dag kan het alleen telefonisch (+49 211 866990). Met z'n vieren gewoon binnenlopen.",
+   "foto": {
+    "url": "sfeer/altbier.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "zum-schluessel",
@@ -564,7 +608,11 @@ const DATA = {
    "info": "Traditioneel brouwhuis midden op de Bolkerstraße: Original Schlüssel Alt uit de eigen brouwerij, geschonken door de Köbes, met stevige Rijnlandse kost. Op hun site legt de 'Brauhaus-Knigge' de etiquette uit.",
    "web": "https://www.zumschluessel.de",
    "zeker": true,
-   "reserveren": "Ja, vanaf 4 personen, dus precies jullie groep. Via het formulier op https://www.zumschluessel.de/reservierung/ (pas geldig na bevestiging per mail); voor dezelfde dag alleen telefonisch op +49 211 8289550."
+   "reserveren": "Ja, vanaf 4 personen, dus precies jullie groep. Via het formulier op https://www.zumschluessel.de/reservierung/ (pas geldig na bevestiging per mail); voor dezelfde dag alleen telefonisch op +49 211 8289550.",
+   "foto": {
+    "url": "sfeer/altbier.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "fuechschen",
@@ -584,7 +632,11 @@ const DATA = {
    "info": "Familiebrouwerij aan de gezellige Ratinger Straße: Füchschen Alt voor €3,10 per 0,25 l, en in december ook het Füchschen Weihnachtsbier (kerstbier, 5,5%). Eten: ovenverse Schweinshaxe (varkensschenkel) (€24,90) of Sauerbraten (zuurvlees) (€23,50); op zaterdag is de dagschotel erwtensoep (€9,80).",
    "web": "https://www.fuechschen.de",
    "zeker": true,
-   "reserveren": "Binnenlopen mag, maar op drukke momenten raden ze reserveren aan: tel. +49 211 1374716 of +49 211 137470."
+   "reserveren": "Binnenlopen mag, maar op drukke momenten raden ze reserveren aan: tel. +49 211 1374716 of +49 211 137470.",
+   "foto": {
+    "url": "sfeer/altbier.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "schumacher-goldener-kessel",
@@ -604,7 +656,11 @@ const DATA = {
    "info": "De Altstadt-zaak van Schumacher, schuin tegenover Zum Schlüssel: drink het Schumacher Alt en probeer ook het 1838er. De hoofdvestiging (Stammhaus) aan de Oststraße 123 heeft deze winter vier versierde houten 'Hüüsken' (huisjes) in de binnentuin (tot 6 personen, minstens 3 dagen vooraf bestellen).",
    "web": "https://schumacher-alt.de",
    "zeker": true,
-   "reserveren": "Telefonisch: +49 211 326007 (Goldener Kessel) of +49 211 8289020 (algemeen). Geen online formulier voor tafels gevonden."
+   "reserveren": "Telefonisch: +49 211 326007 (Goldener Kessel) of +49 211 8289020 (algemeen). Geen online formulier voor tafels gevonden.",
+   "foto": {
+    "url": "sfeer/altbier.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "eiskeller-weinbar",
@@ -624,7 +680,11 @@ const DATA = {
    "info": "Wijnbar in een oud bakstenen gewelf (vroeger de ijskelder van de stad) tegenover de Kunstakademie, met kaarslicht en Franse chansons. Ruim 45 van de ca. 350 wijnen schenken ze per glas, veel biodynamisch; neem er charcuterie of Eifeler boerenkaas bij.",
    "web": "https://eiskellerbar.de",
    "zeker": true,
-   "reserveren": "De site noemt geen tafelreservering; voor info tel. +49 211 20052686. Er zijn maar ca. 30 plaatsen, dus ga op tijd."
+   "reserveren": "De site noemt geen tafelreservering; voor info tel. +49 211 20052686. Er zijn maar ca. 30 plaatsen, dus ga op tijd.",
+   "foto": {
+    "url": "sfeer/wijnkelder.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "bistro-zicke",
@@ -644,7 +704,11 @@ const DATA = {
    "info": "Bistro in de Carlstadt waar Düsseldorfers al generaties lang ontbijten, vlak bij de Rijn. Ontbijt tot 15:00, bijvoorbeeld het 'Kleines Frühstück' (klein ontbijt) met croissant, brood, Gouda, ei en yoghurt met fruit (€13,90) of gebakken aardappels (Bratkartoffeln) met twee spiegeleieren (€11,10).",
    "web": "https://www.bistro-zicke.de",
    "zeker": true,
-   "reserveren": "In het weekend en op feestdagen kun je tussen 09:00 en 18:00 niet reserveren, dus gewoon binnenlopen. Tel. +49 211 324056."
+   "reserveren": "In het weekend en op feestdagen kun je tussen 09:00 en 18:00 niet reserveren, dus gewoon binnenlopen. Tel. +49 211 324056.",
+   "foto": {
+    "url": "sfeer/ontbijt.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "nachtyard-rheinriff",
@@ -660,7 +724,11 @@ const DATA = {
    "info": "Overdekte en buiten-avondmarkt op ruim 9.000 m² met design, kunst, vintage en tweedehands, streetfood, drankjes en dj's. Lekker struinen, iets eten en blijven hangen.",
    "web": "https://www.rheinriff.com/de/nachtyard-im-rheinriff",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/fabriekmarkt.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "oceandiva-all-i-want-for-xmas",
@@ -676,7 +744,11 @@ const DATA = {
    "info": "Kerstfeest met dj en live muziek op een groot eventschip dat om 22:00 vertrekt voor een cruise langs de verlichte skyline van Düsseldorf.",
    "web": "https://oceandiva.eu/de/all-i-want-for-xmas/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/schip.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "apollo-variete-wintershow",
@@ -692,7 +764,11 @@ const DATA = {
    "info": "Variétéshow met acrobatiek, artiesten en humor in Weense sfeer, van circusdirecteur Bernhard Paul. Je kunt er ook dineren; leuk te combineren met de kerstmarkt aan de Rijn.",
    "web": "https://www.apollo-variete.com/apollo-shows/wintershow-2026/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/variete.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "jazz-schmiede-olivia-trummer-trio",
@@ -708,7 +784,11 @@ const DATA = {
    "info": "Intieme jazzclub. Olivia Trummer (piano, zang) speelt met haar trio jazz met pop-invloeden: pakkende melodieën en stevige groove.",
    "web": "https://www.jazz-schmiede.de/veranstaltungen/2026/12/olivia-trummer-trio/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/jazz.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "jazz-schmiede-bob-mintzer-john-goldsby",
@@ -724,7 +804,11 @@ const DATA = {
    "info": "Saxofonist Bob Mintzer en bassist John Goldsby met kwartet: melodieuze moderne standards en eigen werk in een intieme clubsfeer.",
    "web": "https://www.jazz-schmiede.de/veranstaltungen/2026/12/bob-mintzer-john-goldsby-quartett/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/jazz.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "k20",
@@ -781,7 +865,11 @@ const DATA = {
    "info": "Een nostalgisch en wat kitscherig Düsseldorfs instituut met champagnetruffels, Herrentorte en Charlotte Royal. Ideaal om op te warmen vlak bij de Kö.",
    "web": "https://www.konditorei-heinemann.de",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/konditorei.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "hotel",
