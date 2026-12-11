@@ -153,14 +153,7 @@ const DATA = {
    "info": "De chique markt van de Kö: witte glazen containers en hutten met pop-upstores van merken en ontwerpers, onder de verlichte bomenrij en de lichtkoepel over de Kö-brug. Hier drink je naast Glühwein ook champagne; de keuken doet regionale specialiteiten in moderne vorm.",
    "web": "https://koenigsallee-duesseldorf.de/vorschau-auf-the-winter-village/",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/K%C3%B6nigsallee%2C_K%C3%B6-Graben%2C_D%C3%BCsseldorf%2C_18._Januar_2024.JPG/500px-K%C3%B6nigsallee%2C_K%C3%B6-Graben%2C_D%C3%BCsseldorf%2C_18._Januar_2024.JPG",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsallee,_K%C3%B6-Graben,_D%C3%BCsseldorf,_18._Januar_2024.JPG",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "liebe-das-leben-christmas-lounge",
@@ -200,14 +193,7 @@ const DATA = {
    "info": "Kleine buurtmarkt bij een kunstcollectie in een oude fabriek: Glühwein of alcoholvrije appelpunch, Belgische wafels, burgers en braadworst van Bulle en Belgische friet van Friterie Danielle, plus kramen met ambacht, sieraden en decoratie. Combineer met de jubileumtentoonstelling '10 Jahre Sammlung Philara' of 'Kaffee – Kuchen – Kunst' (koffie, taart en kunst) (za/zo 15:00).",
    "web": "https://www.philara.de/de/programm",
    "zeker": false,
-   "reserveren": "Niet voor de markt; 'Kaffee – Kuchen – Kunst' ter plekke of via de onlineshop van Philara",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/D%C3%BCsseldorf%2C_Birkenstra%C3%9Fe_47a%2C_Sammlung_Philara_%282017%29_%282%29.jpg/500px-D%C3%BCsseldorf%2C_Birkenstra%C3%9Fe_47a%2C_Sammlung_Philara_%282017%29_%282%29.jpg",
-    "door": "Kürschner",
-    "licentie": "Public domain",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Birkenstra%C3%9Fe_47a,_Sammlung_Philara_(2017)_(2).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Niet voor de markt; 'Kaffee – Kuchen – Kunst' ter plekke of via de onlineshop van Philara"
   },
   {
    "id": "weihnachtsmarkt-schloss-benrath",
@@ -227,14 +213,7 @@ const DATA = {
    "info": "Houten kramen op het voorplein van het roze barokslot (3e Advent), met handgemaakte cadeaus, eten en warme drankjes. Kijk of er die avond een concert of rondleiding in het slot is (los te boeken).",
    "web": "https://www.schloss-benrath.de/weihnachtsmarkt",
    "zeker": true,
-   "reserveren": "Markt niet; concerten en rondleidingen in het slot via https://tickets.schloss-benrath.de",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Schloss_Benrath_Jan2012.jpg/500px-Schloss_Benrath_Jan2012.jpg",
-    "door": "A.Savin",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Schloss_Benrath_Jan2012.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Markt niet; concerten en rondleidingen in het slot via https://tickets.schloss-benrath.de"
   },
   {
    "id": "carlsplatz-markt",
@@ -254,14 +233,7 @@ const DATA = {
    "info": "Lunchen tussen de kramen: Japanse streetfood bij Maison Sando, sushi bij Purozushi of Furusato, goulash bij de Düsseldorfer Gulaschkanone Dauser of iets bij Loft's Marktrestaurant, en Franse koffie met gebak bij Pure Pastry. Neem mosterd, thee of kruiden mee als souvenir.",
    "web": "https://www.carlsplatz-markt.de",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/D%C3%BCsseldorf_Carlsplatz%2C_Markt_Gang_B%2C_Juni_2023.JPG/500px-D%C3%BCsseldorf_Carlsplatz%2C_Markt_Gang_B%2C_Juni_2023.JPG",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_Carlsplatz,_Markt_Gang_B,_Juni_2023.JPG",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "koe-on-ice-winterwelt",
@@ -308,14 +280,7 @@ const DATA = {
    "info": "Kijk vanaf 168 m over de Altstadt, de Rijn en de MedienHafen (bij helder weer tot de Dom van Keulen); na 20:00 met het goedkopere Late Night-ticket de verlichte stad zien. Drankje in Bar M168, of dineren in QOMO (dan is de uitkijkverdieping gratis); vr en za vanaf 20:00 Sunset Sessions met DJ.",
    "web": "https://rheinturm.de/en",
    "zeker": true,
-   "reserveren": "Niet verplicht: tickets online of ter plekke. QOMO: reservation@qomo-restaurant.com of +49 211 86320018",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Panorama_D%C3%BCsseldorf_bei_Nacht.jpg/500px-Panorama_D%C3%BCsseldorf_bei_Nacht.jpg",
-    "door": "Matthias Bojar",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Panorama_D%C3%BCsseldorf_bei_Nacht.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Niet verplicht: tickets online of ter plekke. QOMO: reservation@qomo-restaurant.com of +49 211 86320018"
   },
   {
    "id": "medienhafen-wandeling",
@@ -335,14 +300,7 @@ const DATA = {
    "info": "Loop vanaf de Altstadt ca. 1,5 km langs de Rijnpromenade naar de drie scheve Gehry-torens (staal, baksteen, wit stucwerk) en de gebouwen van Chipperfield en Steven Holl. Fototip: ga vlak voor de Gehry-gebouwen staan en daarna dichter bij het water voor de weerspiegeling. Combineer met de Rheinturm.",
    "web": "https://www.visitduesseldorf.de/en/sights/medienhafen/",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/D%C3%BCsseldorf%2C_Neuer_Zollhof_--_2015_--_8155.jpg/500px-D%C3%BCsseldorf%2C_Neuer_Zollhof_--_2015_--_8155.jpg",
-    "door": "Dietmar Rabich",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Neuer_Zollhof_--_2015_--_8155.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "weihnachtszauber-areal-boehler",
@@ -362,14 +320,7 @@ const DATA = {
    "info": "De lokale tip: een kerstmarkt tussen de historische staalfabriekshallen van het Böhler-terrein, met elke dag livemuziek (o.a. New Life Gospel Choir en de Böhler Werkskapelle), Glühwein en winterse hapjes uit de kramen. Rustiger en minder toeristisch dan de binnenstad.",
    "web": "https://www.areal-boehler.de/weihnachtszauber",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Kesselhalle_Areal_B%C3%B6hler.jpg/500px-Kesselhalle_Areal_B%C3%B6hler.jpg",
-    "door": "StagiaireMGIMO",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Kesselhalle_Areal_B%C3%B6hler.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "altstadt-markt-flinger-strasse",
@@ -466,14 +417,7 @@ const DATA = {
    "info": "Bestel de Black Tan Tan Men (licht pittig, met zwarte sesampasta) of probeer Tsukemen, waarbij noedels en bouillon apart komen; gyoza of karaage erbij, en er is een aparte veganistische kaart. Open keuken in Japanse ramen-bar-stijl; op zaterdag staat er een rij, dus wees er rond 11:45 bij.",
    "web": "https://takezo.de",
    "zeker": false,
-   "reserveren": "Niet mogelijk in het weekend en op feestdagen (alleen doordeweeks), dus zaterdag aansluiten in de rij. Tel. +49 211 39022053.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Takezo_Ramen_Bar%2C_D%C3%BCsseldorf%2C_Immermannstra%C3%9Fe_%28Februar_2021%29.jpg/500px-Takezo_Ramen_Bar%2C_D%C3%BCsseldorf%2C_Immermannstra%C3%9Fe_%28Februar_2021%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Takezo_Ramen_Bar,_D%C3%BCsseldorf,_Immermannstra%C3%9Fe_(Februar_2021).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Niet mogelijk in het weekend en op feestdagen (alleen doordeweeks), dus zaterdag aansluiten in de rij. Tel. +49 211 39022053."
   },
   {
    "id": "naniwa-noodles",
@@ -513,14 +457,7 @@ const DATA = {
    "info": "De allereerste Takumi (sinds 2007) serveert Sapporo-ramen: een stevige miso-varkensbouillon met golvende noedels uit Hokkaido, chashu en bamboescheuten. Neem de klassieke Miso Ramen en reken ook hier op een rij vóór opening.",
    "web": "https://www.brickny.com/deutsch/unsere-restaurants/takumi-1st-de/",
    "zeker": true,
-   "reserveren": "Niet mogelijk ('Keine Reservierungen möglich'), gewoon langskomen.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Takumi%2C_Japanese_Kitchen%2C_D%C3%BCsseldorf%2C_Immermannstra%C3%9Fe_%28Februar_2021%29.jpg/500px-Takumi%2C_Japanese_Kitchen%2C_D%C3%BCsseldorf%2C_Immermannstra%C3%9Fe_%28Februar_2021%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Takumi,_Japanese_Kitchen,_D%C3%BCsseldorf,_Immermannstra%C3%9Fe_(Februar_2021).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Niet mogelijk ('Keine Reservierungen möglich'), gewoon langskomen."
   },
   {
    "id": "las-campanitas",
@@ -540,14 +477,7 @@ const DATA = {
    "info": "Latijns-Amerikaans-Spaanse restobar met wijnbodega: deel een paar tapas zoals pimientos de Padrón, knoflookchampignons of nacho's (€6,50–12,50). Neem daarna lomo saltado, fajitas de pollo of pulpo a la brasa (hoofdgerechten €19,90–36,90) en als toetje crema catalana.",
    "web": "https://lascampanitas.de",
    "zeker": true,
-   "reserveren": "Ja, sterk aangeraden. Online via Zenchef (https://bookings.zenchef.com/results?rid=385145), tel. +49 211 15880871 of kontakt@lascampanitas.de. Op 11-12 was za 12-12 om 19:30 nog vrij voor 4 personen, maar 19:00 en 20:00 niet meer.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/D%C3%BCsseldorf%2C_Marktstra%C3%9Fe_10%2C_12%2C_14_und_16%2C_2016.jpg/500px-D%C3%BCsseldorf%2C_Marktstra%C3%9Fe_10%2C_12%2C_14_und_16%2C_2016.jpg",
-    "door": "Kürschner",
-    "licentie": "Public domain",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Marktstra%C3%9Fe_10,_12,_14_und_16,_2016.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Ja, sterk aangeraden. Online via Zenchef (https://bookings.zenchef.com/results?rid=385145), tel. +49 211 15880871 of kontakt@lascampanitas.de. Op 11-12 was za 12-12 om 19:30 nog vrij voor 4 personen, maar 19:00 en 20:00 niet meer."
   },
   {
    "id": "palito",
@@ -567,14 +497,7 @@ const DATA = {
    "info": "Latino-restaurant met cocktailbar en een Josper-houtskoolgrill: bestel de sissende fajitas (bijv. Fajita Carne van Argentijns rund, €25,95) en het huisgebakken brood met aioli. Aan de bar: Mojito of Caipirinha (€12,95), Pisco Sour of Margarita (€13,95).",
    "web": "https://palito-duesseldorf.de",
    "zeker": true,
-   "reserveren": "Ja: online via https://reservation.gastronaut.ai/palito-duesseldorf of tel. +49 211 86933451 (info@palito-duesseldorf.de).",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Palito%2C_D%C3%BCsseldorf-Altstadt%2C_Februar_2026.jpg/500px-Palito%2C_D%C3%BCsseldorf-Altstadt%2C_Februar_2026.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Palito,_D%C3%BCsseldorf-Altstadt,_Februar_2026.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Ja: online via https://reservation.gastronaut.ai/palito-duesseldorf of tel. +49 211 86933451 (info@palito-duesseldorf.de)."
   },
   {
    "id": "el-lazo",
@@ -621,14 +544,7 @@ const DATA = {
    "info": "Het bekendste brouwhuis voor Altbier (het donkere bier van Düsseldorf) van de Altstadt, waar de Köbes (ober) ongevraagd steeds een vers Uerige Alt neerzet. Eet er iets eenvoudigs bij van de weekkaart, zoals goulash met een roggebroodje (Krüstchen met Röggelchen) (€9,40, do en zo) of op zaterdag erwtensoep met Eisbein (varkensschenkel) (€7,20).",
    "web": "https://www.uerige.de",
    "zeker": true,
-   "reserveren": "Het formulier op https://www.uerige.de/reservierung is pas voor groepen vanaf 6 personen, en voor de volgende dag kan het alleen telefonisch (+49 211 866990). Met z'n vieren gewoon binnenlopen.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Uerige_in_D%C3%BCsseldorf_am_Wochenende_%282%29.jpg/500px-Uerige_in_D%C3%BCsseldorf_am_Wochenende_%282%29.jpg",
-    "door": "Kürschner",
-    "licentie": "Public domain",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Uerige_in_D%C3%BCsseldorf_am_Wochenende_(2).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Het formulier op https://www.uerige.de/reservierung is pas voor groepen vanaf 6 personen, en voor de volgende dag kan het alleen telefonisch (+49 211 866990). Met z'n vieren gewoon binnenlopen."
   },
   {
    "id": "zum-schluessel",
@@ -648,14 +564,7 @@ const DATA = {
    "info": "Traditioneel brouwhuis midden op de Bolkerstraße: Original Schlüssel Alt uit de eigen brouwerij, geschonken door de Köbes, met stevige Rijnlandse kost. Op hun site legt de 'Brauhaus-Knigge' de etiquette uit.",
    "web": "https://www.zumschluessel.de",
    "zeker": true,
-   "reserveren": "Ja, vanaf 4 personen, dus precies jullie groep. Via het formulier op https://www.zumschluessel.de/reservierung/ (pas geldig na bevestiging per mail); voor dezelfde dag alleen telefonisch op +49 211 8289550.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Hausbrauerei_Zum_Schl%C3%BCssel%2C_D%C3%BCsseldorf%2C_Juli_2022.jpg/500px-Hausbrauerei_Zum_Schl%C3%BCssel%2C_D%C3%BCsseldorf%2C_Juli_2022.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Hausbrauerei_Zum_Schl%C3%BCssel,_D%C3%BCsseldorf,_Juli_2022.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Ja, vanaf 4 personen, dus precies jullie groep. Via het formulier op https://www.zumschluessel.de/reservierung/ (pas geldig na bevestiging per mail); voor dezelfde dag alleen telefonisch op +49 211 8289550."
   },
   {
    "id": "fuechschen",
@@ -675,14 +584,7 @@ const DATA = {
    "info": "Familiebrouwerij aan de gezellige Ratinger Straße: Füchschen Alt voor €3,10 per 0,25 l, en in december ook het Füchschen Weihnachtsbier (kerstbier, 5,5%). Eten: ovenverse Schweinshaxe (varkensschenkel) (€24,90) of Sauerbraten (zuurvlees) (€23,50); op zaterdag is de dagschotel erwtensoep (€9,80).",
    "web": "https://www.fuechschen.de",
    "zeker": true,
-   "reserveren": "Binnenlopen mag, maar op drukke momenten raden ze reserveren aan: tel. +49 211 1374716 of +49 211 137470.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Altstadt_in_D%C3%BCsseldorf_-_panoramio_%281%29.jpg/500px-Altstadt_in_D%C3%BCsseldorf_-_panoramio_%281%29.jpg",
-    "door": "qwesy qwesy",
-    "licentie": "CC BY 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Altstadt_in_D%C3%BCsseldorf_-_panoramio_(1).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Binnenlopen mag, maar op drukke momenten raden ze reserveren aan: tel. +49 211 1374716 of +49 211 137470."
   },
   {
    "id": "schumacher-goldener-kessel",
@@ -702,14 +604,7 @@ const DATA = {
    "info": "De Altstadt-zaak van Schumacher, schuin tegenover Zum Schlüssel: drink het Schumacher Alt en probeer ook het 1838er. De hoofdvestiging (Stammhaus) aan de Oststraße 123 heeft deze winter vier versierde houten 'Hüüsken' (huisjes) in de binnentuin (tot 6 personen, minstens 3 dagen vooraf bestellen).",
    "web": "https://schumacher-alt.de",
    "zeker": true,
-   "reserveren": "Telefonisch: +49 211 326007 (Goldener Kessel) of +49 211 8289020 (algemeen). Geen online formulier voor tafels gevonden.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/GER_D%C3%BCsseldorf%2C_Bolkerstra%C3%9Fe_0003.jpg/500px-GER_D%C3%BCsseldorf%2C_Bolkerstra%C3%9Fe_0003.jpg",
-    "door": "-wuppertaler",
-    "licentie": "CC BY 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:GER_D%C3%BCsseldorf,_Bolkerstra%C3%9Fe_0003.jpg",
-    "soort": "plek"
-   }
+   "reserveren": "Telefonisch: +49 211 326007 (Goldener Kessel) of +49 211 8289020 (algemeen). Geen online formulier voor tafels gevonden."
   },
   {
    "id": "eiskeller-weinbar",
@@ -729,14 +624,7 @@ const DATA = {
    "info": "Wijnbar in een oud bakstenen gewelf (vroeger de ijskelder van de stad) tegenover de Kunstakademie, met kaarslicht en Franse chansons. Ruim 45 van de ca. 350 wijnen schenken ze per glas, veel biodynamisch; neem er charcuterie of Eifeler boerenkaas bij.",
    "web": "https://eiskellerbar.de",
    "zeker": true,
-   "reserveren": "De site noemt geen tafelreservering; voor info tel. +49 211 20052686. Er zijn maar ca. 30 plaatsen, dus ga op tijd.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Eiskellerberg_Sicht_von_Ritterstra%C3%9Fe.jpg/500px-Eiskellerberg_Sicht_von_Ritterstra%C3%9Fe.jpg",
-    "door": "Jula2812",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Eiskellerberg_Sicht_von_Ritterstra%C3%9Fe.jpg",
-    "soort": "straat"
-   }
+   "reserveren": "De site noemt geen tafelreservering; voor info tel. +49 211 20052686. Er zijn maar ca. 30 plaatsen, dus ga op tijd."
   },
   {
    "id": "bistro-zicke",
@@ -756,14 +644,7 @@ const DATA = {
    "info": "Bistro in de Carlstadt waar Düsseldorfers al generaties lang ontbijten, vlak bij de Rijn. Ontbijt tot 15:00, bijvoorbeeld het 'Kleines Frühstück' (klein ontbijt) met croissant, brood, Gouda, ei en yoghurt met fruit (€13,90) of gebakken aardappels (Bratkartoffeln) met twee spiegeleieren (€11,10).",
    "web": "https://www.bistro-zicke.de",
    "zeker": true,
-   "reserveren": "In het weekend en op feestdagen kun je tussen 09:00 en 18:00 niet reserveren, dus gewoon binnenlopen. Tel. +49 211 324056.",
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Bistro_Zicke%2C_D%C3%BCsseldorf%2C_M%C3%A4rz_2024_%282%29.jpg/500px-Bistro_Zicke%2C_D%C3%BCsseldorf%2C_M%C3%A4rz_2024_%282%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Bistro_Zicke,_D%C3%BCsseldorf,_M%C3%A4rz_2024_(2).jpg",
-    "soort": "plek"
-   }
+   "reserveren": "In het weekend en op feestdagen kun je tussen 09:00 en 18:00 niet reserveren, dus gewoon binnenlopen. Tel. +49 211 324056."
   },
   {
    "id": "nachtyard-rheinriff",
@@ -811,14 +692,7 @@ const DATA = {
    "info": "Variétéshow met acrobatiek, artiesten en humor in Weense sfeer, van circusdirecteur Bernhard Paul. Je kunt er ook dineren; leuk te combineren met de kerstmarkt aan de Rijn.",
    "web": "https://www.apollo-variete.com/apollo-shows/wintershow-2026/",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/D%C3%BCsseldorf_-_Apollo-Platz_-_Apollo_01_ies.jpg/500px-D%C3%BCsseldorf_-_Apollo-Platz_-_Apollo_01_ies.jpg",
-    "door": "Frank Vincentz",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_-_Apollo-Platz_-_Apollo_01_ies.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "jazz-schmiede-olivia-trummer-trio",
@@ -850,14 +724,7 @@ const DATA = {
    "info": "Saxofonist Bob Mintzer en bassist John Goldsby met kwartet: melodieuze moderne standards en eigen werk in een intieme clubsfeer.",
    "web": "https://www.jazz-schmiede.de/veranstaltungen/2026/12/bob-mintzer-john-goldsby-quartett/",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Yellowjackets_-_Leverkusener_Jazztage_2015-3406.jpg/500px-Yellowjackets_-_Leverkusener_Jazztage_2015-3406.jpg",
-    "door": "Andreas Lawen, Fotandi",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Yellowjackets_-_Leverkusener_Jazztage_2015-3406.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "k20",
@@ -876,14 +743,7 @@ const DATA = {
    "info": "Moderne kunst van de 20e eeuw midden in de Altstadt, op een paar minuten lopen van de markten. Nu met de grote expositie 'Franz Marc' (tot 24 januari 2027).",
    "web": "https://www.kunstsammlung.de",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/K20_-_Geb%C3%A4ude_der_Kunstsammlung_Nordrhein-Westfalen%2C_D%C3%BCsseldorf-5635.jpg/500px-K20_-_Geb%C3%A4ude_der_Kunstsammlung_Nordrhein-Westfalen%2C_D%C3%BCsseldorf-5635.jpg",
-    "door": "Raimond Spekking",
-    "licentie": "CC BY-SA 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:K20_-_Geb%C3%A4ude_der_Kunstsammlung_Nordrhein-Westfalen,_D%C3%BCsseldorf-5635.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "k21",
@@ -902,14 +762,7 @@ const DATA = {
    "info": "Hedendaagse kunst in het statige Ständehaus aan de Kaiserteich. Nu met 'Thomas Schütte' (tot 11 april 2027); daarna is het een korte wandeling naar de Medienhafen.",
    "web": "https://www.kunstsammlung.de",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/K21_Staendehaus.jpg/500px-K21_Staendehaus.jpg",
-    "door": "Alice Wiegand",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:K21_Staendehaus.jpg",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "heinemann",
@@ -928,14 +781,7 @@ const DATA = {
    "info": "Een nostalgisch en wat kitscherig Düsseldorfs instituut met champagnetruffels, Herrentorte en Charlotte Royal. Ideaal om op te warmen vlak bij de Kö.",
    "web": "https://www.konditorei-heinemann.de",
    "zeker": true,
-   "reserveren": null,
-   "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Caf%C3%A9_Heinemann%2C_Bahnstra%C3%9Fe%2C_D%C3%BCsseldorf.JPG/500px-Caf%C3%A9_Heinemann%2C_Bahnstra%C3%9Fe%2C_D%C3%BCsseldorf.JPG",
-    "door": "Noebse",
-    "licentie": "CC BY-SA 3.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Heinemann,_Bahnstra%C3%9Fe,_D%C3%BCsseldorf.JPG",
-    "soort": "plek"
-   }
+   "reserveren": null
   },
   {
    "id": "hotel",
