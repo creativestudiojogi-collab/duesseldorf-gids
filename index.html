@@ -237,6 +237,18 @@ const VEL = {"🎪":0,"🔨":0,"🧚":0,"🏡":0,"🎨":0,"🎡":1,"🏭":2,"�
 const ico = p => p.icoon in VEL ? `<span class="ico" role="img" aria-label="" style="background-position:${VEL[p.icoon] % 5 * 25}% ${Math.floor(VEL[p.icoon] / 5) * 100 / 3}%"></span>` : p.icoon;
 const kort = n => n.replace(/\s*\(.*?\)\s*/g, " ").split(/[,–]/)[0].trim();
 
+// TikTok-zoekwoorden: met Duitse namen vind je de beste filmpjes. Geen match = korte naam + Düsseldorf.
+const TIKTOK = {"weihnachtspromenade-rheinufer": "Roncalli Weihnachtsmarkt Düsseldorf", "handwerker-markt-marktplatz": "Weihnachtsmarkt Marktplatz Düsseldorf",
+  "burgplatz-wheel-of-vision": "Riesenrad Burgplatz Düsseldorf", "maerchenmarkt-schadowplatz": "Märchenmarkt Düsseldorf",
+  "koe-bogen-markt": "Kö-Bogen Weihnachtsmarkt", "the-winter-village-koenigsallee": "Winter Village Königsallee Düsseldorf",
+  "liebe-das-leben-christmas-lounge": "Liebe das Leben Christmas Lounge Düsseldorf", "weihnachtsmarkt-schloss-benrath": "Weihnachtsmarkt Schloss Benrath",
+  "altstadt-markt-flinger-strasse": "Weihnachtsmarkt Altstadt Düsseldorf", "medienhafen-wandeling": "Medienhafen Düsseldorf",
+  "lichterdom": "Lichterdom Königsallee", "naniwa-noodles": "Naniwa Düsseldorf", "uerige": "Uerige Düsseldorf",
+  "zum-schluessel": "Zum Schlüssel Düsseldorf", "fuechschen": "Füchschen Düsseldorf", "schumacher-goldener-kessel": "Goldener Kessel Düsseldorf",
+  "oceandiva-all-i-want-for-xmas": "Oceandiva Düsseldorf", "apollo-variete-wintershow": "Apollo Varieté Düsseldorf",
+  "jazz-schmiede-olivia-trummer-trio": "Jazz-Schmiede Düsseldorf", "jazz-schmiede-bob-mintzer-john-goldsby": "Jazz-Schmiede Düsseldorf",
+  "k20": "K20 Düsseldorf", "k21": "K21 Ständehaus Düsseldorf"};
+const tiktok = p => "https://www.tiktok.com/search?q=" + encodeURIComponent(TIKTOK[p.id] || kort(p.naam) + " Düsseldorf");
 function plekHtml(p, zo) {
   const open = p.open?.[zo] ? `🕑 ${esc(p.open[zo])}` : (p.wanneer ? `🕑 ${esc(p.wanneer)}` : "");
   return `<div class="plek">${sfeer(p)}<b>${ico(p)} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
@@ -245,6 +257,7 @@ function plekHtml(p, zo) {
     <div class="fotos" data-fotos="${esc(p.id)}">${eigenFotos(p.id)}</div>
     <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${route(p)}">📍 Route</a>
     <button class="knop" data-fotoplek="${esc(p.id)}">📸 Foto erbij</button>
+    ${["hotel", "tram"].includes(p.soort) ? "" : `<a class="knop" target="_blank" rel="noopener" href="${tiktok(p)}">🔎 TikTok</a>`}
     ${p.web ? `<a class="knop" target="_blank" rel="noopener" href="${esc(p.web)}">Website</a>` : ""}
     <a class="knop" target="_blank" rel="noopener" href="${wa(`${kort(p.naam)}? 📍 https://maps.google.com/?q=${p.lat},${p.lon}`)}">💬 Groep</a></div></div>`;
 }
