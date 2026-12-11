@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a3262a">
+<title>Düsseldorf met z'n vieren</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--rood:#a3262a;--groen:#2f5d3a;--donker:#1d3527;--goud:#c9972e;--creme:#fbf6ec;--papier:#f3ead8;--inkt:#3a2a20;--zacht:#7a6a5a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:radial-gradient(circle at 20% 0,#fffaf0,var(--creme) 60%,#f1e4c9);color:var(--inkt);font:16px/1.45 -apple-system,system-ui,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+section{display:none;padding:16px 16px 80px}
+section.actief{display:block}
+#kaart-tab{padding:0;height:100%;position:relative}
+#kaart-tab.actief{display:block}
+h1{font:800 30px/1.05 Fraunces,Georgia,serif;color:var(--rood);margin:4px 0 2px}
+h1 small{display:block;font:600 24px Caveat,cursive;color:var(--groen)}
+h2{font:800 22px Fraunces,Georgia,serif;color:var(--rood);margin:22px 0 8px}
+.lbl{font:600 22px Caveat,cursive;color:var(--rood);margin:14px 0 4px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border:1px solid #e6d9c2;border-radius:20px;padding:4px 12px;font-size:14px}
+.kaartje{position:relative;background:#fffaf0;border:1.5px solid #e6d2a8;border-radius:22px;padding:14px 16px;margin:10px 0;box-shadow:0 6px 16px rgba(58,42,32,.08)}
+.kaartje.groot{border:2px solid var(--goud);background:linear-gradient(#fffaf0,#f6ead2)}
+.kaartje h3{font:700 18px Fraunces,Georgia,serif;margin:0 0 4px}
+.tijd{font-weight:700;color:var(--groen)}
+.plek{border-top:1px dashed #e6d9c2;padding-top:10px;margin-top:10px}
+.plek:first-of-type{border-top:0;margin-top:4px;padding-top:0}
+.plek b{font-size:15px}
+.meta{font-size:13px;color:var(--zacht)}
+.knoppen{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.knop{display:inline-flex;align-items:center;gap:4px;border:0;border-radius:20px;padding:8px 14px;font:600 14px system-ui;text-decoration:none;cursor:pointer;background:var(--papier);color:var(--inkt)}
+.knop.rood{background:linear-gradient(#b8312f,#8f1f22);color:#fff;box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+.knop.groen{background:var(--groen);color:#fff}
+.let-op{display:inline-block;font-size:12px;background:#fff3cd;color:#7a5a00;border-radius:8px;padding:1px 8px;margin-left:4px}
+.dagen{display:flex;gap:6px;margin:6px 0 10px;position:sticky;top:0;background:#f8f0e0;padding:6px 0;z-index:2}
+.dagen button{flex:1;border:1px solid #e6d9c2;background:#fff;border-radius:14px;padding:8px 4px;font:600 14px system-ui;color:var(--inkt)}
+.dagen button.actief{background:var(--donker);color:#fff;border-color:var(--goud)}
+nav{display:flex;justify-content:space-around;background:var(--donker);border-top:3px solid var(--goud);border-radius:18px 18px 0 0;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;font:600 12px system-ui;color:#e9dfc8;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px}
+nav button span{font-size:21px}
+nav button.actief{color:var(--goud)}
+#hotel-knop{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:500;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#kaart{position:absolute;inset:0}
+.leaflet-tile-pane{filter:sepia(.45) saturate(.75) brightness(1.03)}
+.avond .leaflet-tile-pane{filter:sepia(.3) saturate(.6) brightness(.55) hue-rotate(185deg)}
+.pin{display:flex;flex-direction:column;align-items:center;transform:translateY(-50%)}
+.pin .ic{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.pin .nm{background:var(--rood);color:#fff;border:1.5px solid var(--goud);border-radius:10px;padding:1px 7px;font:600 11px system-ui;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
+.pin.ster .ic::after{content:"⭐";font-size:13px;position:absolute;margin:-6px 0 0 -4px}
+.verberg-labels .pin:not(.m) .nm,.verberg-alle .pin .nm{display:none}
+#stempels{position:absolute;bottom:34px;left:12px;z-index:500;background:var(--creme);border:2px solid var(--rood);border-radius:12px;padding:6px 12px;font:600 20px Caveat,cursive;color:var(--rood)}
+.leaflet-popup-content{margin:12px 14px;font:14px/1.4 system-ui}
+.leaflet-popup-content h3{font:700 16px Fraunces,Georgia,serif;margin:0 0 4px}
+#sneeuw{pointer-events:none;position:fixed;inset:0;z-index:400;overflow:hidden}
+#sneeuw i{position:absolute;top:-10px;color:#fff;opacity:.8;text-shadow:0 0 2px rgba(0,0,0,.3);animation:val linear infinite}
+@keyframes val{to{transform:translateY(105vh) translateX(20px)}}
+@media (prefers-reduced-motion:reduce){#sneeuw{display:none}}
+.bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bingo button{aspect-ratio:1;border:1px solid #e6d9c2;border-radius:12px;background:#fff;font:13px/1.25 system-ui;color:var(--inkt);padding:6px}
+.bingo button.ja{background:var(--groen);color:#fff}
+.zin{display:flex;flex-wrap:wrap;gap:6px}
+.pen{position:absolute;top:10px;right:10px;border:0;background:var(--papier);border-radius:50%;width:34px;height:34px;font-size:15px}
+.bewerk label{display:block;font:600 13px system-ui;color:var(--zacht);margin:6px 0}
+.bewerk input,.bewerk textarea{display:block;width:100%;font:16px system-ui;border:1px solid #e6d2a8;border-radius:10px;padding:8px;margin-top:3px;background:#fff}
+footer{font-size:12px;color:var(--zacht);text-align:center;padding:20px 0 6px}
+</style>
+</head>
+<body>
+<main>
+  <section id="nu" class="actief">
+    <h1>Düsseldorf<small>met z'n vieren 🎄</small></h1>
+    <span class="chip" id="weer">☁️ weer laden…</span>
+    <div class="lbl">Nu</div>
+    <div id="nu-kaart"></div>
+    <div class="lbl">Straks</div>
+    <div id="straks"></div>
+    <div class="kaartje meta">🚋 Laatste tram 701 terug: <b>00:56</b> vanaf Schadowstraße (beide nachten). Daarna pas ±04:06, dus taxi.</div>
+  </section>
+
+  <section id="tijdlijn">
+    <h1>Tijdlijn</h1>
+    <div class="dagen" id="dagknoppen"></div>
+    <div id="dagen"></div>
+  </section>
+
+  <section id="kaart-tab">
+    <div id="kaart"></div>
+    <div id="stempels"></div>
+  </section>
+
+  <section id="extra">
+    <h1>Extra</h1>
+    <h2>Waar hebben we nú zin in?</h2>
+    <div class="zin" id="zin"></div>
+    <div id="zin-uit"></div>
+    <h2>Kerstbingo</h2>
+    <p class="meta">Per stel, op je eigen telefoon. Tik een vakje als het gelukt is.</p>
+    <div class="bingo" id="bingo"></div>
+    <h2>Zelf een idee?</h2>
+    <div class="knoppen"><a class="knop groen" id="idee" href="#">💬 Stuur een idee naar de groep</a></div>
+    <h2>Tips</h2>
+    <div id="tips"></div>
+    <footer>Privé-gids voor vier, geen tracking. Kaart © OpenStreetMap. Weer: Open-Meteo.</footer>
+  </section>
+</main>
+<a class="knop rood" id="hotel-knop" target="_blank" rel="noopener">🏨 Terug naar hotel</a>
+<div id="sneeuw" aria-hidden="true"></div>
+<nav>
+  <button data-tab="nu" class="actief"><span>⏱</span>Nu</button>
+  <button data-tab="tijdlijn"><span>📅</span>Tijdlijn</button>
+  <button data-tab="kaart-tab"><span>🗺</span>Kaart</button>
+  <button data-tab="extra"><span>✨</span>Extra</button>
+</nav>
+
+<script src="data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const P = Object.fromEntries(DATA.plekken.map(p => [p.id, p]));
+const ids = m => (m.ids || []).filter(i => P[i] || console.error("onbekende plek", i)); // één tikfout mag niet de hele tijdlijn breken
+const ORIGINEEL = JSON.stringify([
+  {d:"2026-12-11", kort:"Vr 11", naam:"Vrijdag 11 december", zo:"vr", momenten:[
+    {t:"12:00", titel:"Vertrek uit Leiden", tekst:"± 3 uur rijden. Parkeren bij het hotel is gratis.", route:"https://www.google.com/maps/dir/?api=1&origin=Leiden&destination=Am+H%C3%BClserhof+57+D%C3%BCsseldorf&travelmode=driving"},
+    {t:"15:30", titel:"Inchecken", tekst:"Even opfrissen. De panoramasauna is vr open tot 22:00.", ids:["hotel"]},
+    {t:"17:15", titel:"Tram 701 naar de stad", tekst:"Koop één 24-StundenTicket voor 4 personen (€22,90) en stempel hem nu. 24 min naar Schadowstraße.", ids:["tram-hotel"]},
+    {t:"18:00", titel:"Kerstmarkt aan de Rijn", tekst:"Roncalli scoort het best van alle markten. Glühwein €5, neem contant geld mee.", ids:["weihnachtspromenade-rheinufer","burgplatz-wheel-of-vision","handwerker-markt-marktplatz"], dagroute:true},
+    {t:"20:00", titel:"Altbier in de Altstadt", tekst:"Bierviltje op je glas = stoppen. Liever muziek? Jazz om 20:30.", ids:["uerige","zum-schluessel","jazz-schmiede-olivia-trummer-trio"]},
+    {t:"22:30", titel:"Rustig terug", tekst:"Laatste tram 701 vanaf Schadowstraße om 00:56.", ids:["tram-stad"]},
+  ]},
+  {d:"2026-12-12", kort:"Za 12", naam:"Zaterdag 12 december", zo:"za", momenten:[
+    {t:"09:00", titel:"Ontbijt", tekst:"In het hotel, of later in de stad bij Bistro Zicke.", ids:["hotel","bistro-zicke"]},
+    {t:"10:30", titel:"Tram naar de stad", tekst:"Nieuw dagkaartje stempelen (of om 17:30, dan dekt hij ook de nacht).", ids:["tram-hotel"]},
+    {t:"11:00", titel:"Markten bij opening", tekst:"Zaterdag is de drukste dag: vroeg zijn loont. Ijsbaan: Eisstockschießen vanaf €50 per baan.", ids:["koe-bogen-markt","maerchenmarkt-schadowplatz","the-winter-village-koenigsallee","koe-on-ice-winterwelt"], dagroute:true},
+    {t:"11:45", titel:"Ramen in Little Tokyo", tekst:"Takezo opent om 12:00, niet reserveren dus vroeg in de rij. Te lang? Naniwa of Takumi.", ids:["takezo-ramen","naniwa-noodles","takumi-1st"]},
+    {t:"13:30", titel:"Carlsplatz", tekst:"Versmarkt, sluit zaterdag om 16:00.", ids:["carlsplatz-markt"]},
+    {t:"15:00", titel:"Borrel bij het vuur", tekst:"Christmas Lounge onder de Franklinbrücke, met dj. Of de fabriekshallen van Areal Böhler.", ids:["liebe-das-leben-christmas-lounge","weihnachtszauber-areal-boehler"]},
+    {t:"17:00", titel:"Even binnen", tekst:"Taart, museum of terug naar het hotel om op te warmen.", ids:["heinemann","k20","hotel"]},
+    {t:"19:30", titel:"Tapas bij Las Campanitas ✅", tekst:"Geboekt voor 4 personen. Gratis annuleren via de bevestigingsmail.", ids:["las-campanitas"]},
+    {t:"21:30", titel:"Avond", tekst:"NachtYard (€7, tot 00:00), Rheinturm (€8 na 20:00, alleen kaart) of feest op de boot.", ids:["nachtyard-rheinriff","rheinturm","oceandiva-all-i-want-for-xmas"]},
+    {t:"23:30", titel:"Terug naar het hotel", tekst:"Laatste tram 701 om 00:56. Na de boot: taxi.", ids:["tram-stad"]},
+  ]},
+  {d:"2026-12-13", kort:"Zo 13", naam:"Zondag 13 december", zo:"zo", momenten:[
+    {t:"09:30", titel:"Uitslapen & ontbijt", tekst:"Sauna is zo open vanaf 10:00. Winkels in de stad zijn dicht.", ids:["hotel"]},
+    {t:"11:00", titel:"Kerstmarkt Schloss Benrath", tekst:"Gratis, rond het roze barokslot. Met de auto ± 25 min.", ids:["weihnachtsmarkt-schloss-benrath"]},
+    {t:"14:00", titel:"Naar huis", tekst:"Rij voorzichtig 🎄", route:"https://www.google.com/maps/dir/?api=1&destination=Leiden&travelmode=driving"},
+  ]},
+]);
+// Gedeelde tijdlijn: Apps Script in de Google Drive van de organisator bewaart hem als JSON in een sheet.
+const API = "https://script.google.com/macros/s/AKfycbxE0Oc_UZHIB19fCVEbDmgC_sBPaL2w-3fBzZN8YjL8BvEzY0z0XJRWKdmHhINoqQQxag/exec";
+let DAGEN = JSON.parse(localStorage.getItem("dagen-cache") || ORIGINEEL);
+const geldig = d => Array.isArray(d) && d.length === 3 && d.every(x => Array.isArray(x.momenten));
+async function haal() {
+  const d = await fetch(API).then(r => r.json());
+  return geldig(d) ? d : JSON.parse(ORIGINEEL);   // lege sheet = origineel plan
+}
+function zet(d) { DAGEN = d; localStorage.setItem("dagen-cache", JSON.stringify(d)); }
+async function ververs() {
+  if (bewerk !== -1) return;                       // niet onder iemands handen verversen
+  try { zet(await haal()); toonDag(dagNr); nuEnStraks(); } catch {}
+}
+
+const route = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=transit`;
+const wa = tekst => "https://wa.me/?text=" + encodeURIComponent(tekst);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kort = n => n.replace(/\s*\(.*?\)\s*/g, " ").split(/[,–]/)[0].trim();
+
+function plekHtml(p, zo) {
+  const open = p.open?.[zo] ? `🕑 ${esc(p.open[zo])}` : (p.wanneer ? `🕑 ${esc(p.wanneer)}` : "");
+  return `<div class="plek"><b>${p.icoon} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
+    <div class="meta">${open}${p.prijs && p.prijs.length < 60 ? " · " + esc(p.prijs) : ""}</div>
+    ${p.info ? `<div style="font-size:14px">${esc(p.info)}</div>` : ""}
+    <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${route(p)}">📍 Route</a>
+    ${p.web ? `<a class="knop" target="_blank" rel="noopener" href="${esc(p.web)}">Website</a>` : ""}
+    <a class="knop" target="_blank" rel="noopener" href="${wa(`${kort(p.naam)}? 📍 https://maps.google.com/?q=${p.lat},${p.lon}`)}">💬 Groep</a></div></div>`;
+}
+function dagroute(m) {
+  const ps = ids(m).map(i => P[i]).slice(0, 4); // Google Maps mobiel: max 3 tussenstops
+  const ll = p => `${p.lat},${p.lon}`;
+  const mid = ps.slice(0, -1).map(ll).join("|");
+  return `https://www.google.com/maps/dir/?api=1&destination=${ll(ps.at(-1))}&waypoints=${encodeURIComponent(mid)}&travelmode=walking`;
+}
+function momentHtml(m, dag, groot) {
+  return `<div class="kaartje${groot ? " groot" : ""}"><h3><span class="tijd">${m.t}</span> · ${esc(m.titel)}</h3>
+    <div style="font-size:14px">${esc(m.tekst)}</div>
+    ${m.route ? `<div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${m.route}">🚗 Route</a></div>` : ""}
+    ${m.dagroute ? `<div class="knoppen"><a class="knop groen" target="_blank" rel="noopener" href="${dagroute(m)}">🚶 Loop de hele ronde</a></div>` : ""}
+    ${ids(m).map(i => plekHtml(P[i], dag.zo)).join("")}</div>`;
+}
+
+// Tijdlijn
+const dagKnoppen = document.getElementById("dagknoppen");
+let dagNr = 0, bewerk = -1;   // bewerk: index, "nieuw" of -1
+const formHtml = m => `<form class="kaartje bewerk"><label>Tijd<input type="time" name="t" value="${m.t}" required></label>
+  <label>Wat<input name="titel" value="${esc(m.titel)}" required></label><label>Notitie<textarea name="tekst" rows="3">${esc(m.tekst)}</textarea></label>
+  <div class="knoppen"><button class="knop rood">Bewaar</button><button type="button" class="knop" data-weg>🗑 Weg</button><button type="button" class="knop" data-annuleer>Annuleer</button></div></form>`;
+function toonDag(i) {
+  dagNr = i;
+  [...dagKnoppen.children].forEach((b, j) => b.classList.toggle("actief", i === j));
+  document.getElementById("dagen").innerHTML = DAGEN[i].momenten.map((m, j) => j === bewerk ? formHtml(m)
+    : momentHtml(m, DAGEN[i]).replace("<h3>", `<button class="pen" data-bewerk="${j}" aria-label="Moment aanpassen">✏️</button><h3>`)).join("")
+    + (bewerk === "nieuw" ? formHtml({t: "12:00", titel: "", tekst: ""}) : "")
+    + `<div class="knoppen"><button class="knop groen" data-nieuw>＋ Moment toevoegen</button>${JSON.stringify(DAGEN) !== JSON.stringify(JSON.parse(ORIGINEEL)) ? '<button class="knop" data-herstel>↺ Origineel plan</button>' : ""}</div>`;
+}
+// Wijzig altijd de nieuwste versie, zodat je niet over de wijziging van een ander heen schrijft.
+async function wijzig(fn) {
+  try {
+    const d = await haal();
+    fn(d);
+    d.forEach(x => x.momenten.sort((a, b) => a.t.localeCompare(b.t)));
+    const r = await fetch(API, {method: "POST", body: JSON.stringify(d)}).then(r => r.text());
+    if (r !== "ok") throw new Error(r);
+    zet(d);
+  } catch (e) { alert("Niet opgeslagen. Geen internet? Probeer het zo nog eens."); }
+  bewerk = -1; toonDag(dagNr); nuEnStraks();
+}
+const zelfde = (a, b) => a.t === b.t && a.titel === b.titel;   // moment terugvinden in de nieuwste versie
+const dagenEl = document.getElementById("dagen");
+dagenEl.addEventListener("click", e => {
+  const b = e.target.closest("button"), ds = b?.dataset; if (!b) return;
+  const oud = DAGEN[dagNr].momenten[bewerk], dn = dagNr;
+  if (ds.bewerk) { bewerk = +ds.bewerk; toonDag(dagNr); }
+  else if ("nieuw" in ds) { bewerk = "nieuw"; toonDag(dagNr); dagenEl.querySelector("form").scrollIntoView({block: "center"}); }
+  else if ("weg" in ds) { if (bewerk === "nieuw") { bewerk = -1; toonDag(dagNr); } else wijzig(d => { d[dn].momenten = d[dn].momenten.filter(m => !zelfde(m, oud)); }); }
+  else if ("annuleer" in ds) { bewerk = -1; toonDag(dagNr); }
+  else if ("herstel" in ds && confirm("Alle aanpassingen van iedereen weggooien en terug naar het originele plan?")) wijzig(d => d.splice(0, 3, ...JSON.parse(ORIGINEEL)));
+});
+dagenEl.addEventListener("submit", e => {
+  e.preventDefault(); const f = new FormData(e.target), nieuw = {t: f.get("t"), titel: f.get("titel"), tekst: f.get("tekst")};
+  const oud = DAGEN[dagNr].momenten[bewerk], dn = dagNr;
+  e.target.querySelector("button").textContent = "Bewaren…";
+  wijzig(d => { const m = oud && d[dn].momenten.find(x => zelfde(x, oud)); m ? Object.assign(m, nieuw) : d[dn].momenten.push(nieuw); });
+});
+DAGEN.forEach((d, i) => { const b = document.createElement("button"); b.textContent = d.kort; b.onclick = () => toonDag(i); dagKnoppen.append(b); });
+
+// Nu & straks (tijd in Düsseldorf = tijd in Nederland)
+function nuEnStraks() {
+  const nu = new Date(), vandaag = nu.toLocaleDateString("sv-SE"), uur = nu.toTimeString().slice(0, 5);
+  const alle = DAGEN.flatMap(d => d.momenten.map(m => ({m, d, key: d.d + " " + m.t})));
+  const k = vandaag + " " + uur;
+  let i = alle.findLastIndex(x => x.key <= k);
+  if (i < 0) i = 0;                                   // nog voor het weekend: begin bij het begin
+  const huidig = alle[i], volgende = alle.slice(i + 1, i + 3);
+  document.getElementById("nu-kaart").innerHTML = alle.at(-1).key < k
+    ? `<div class="kaartje groot"><h3>Thuis! 🏠</h3>Wat een weekend. Tot de volgende keer.</div>`
+    : momentHtml(huidig.m, huidig.d, true);
+  document.getElementById("straks").innerHTML = volgende.map(x =>
+    `<div class="kaartje"><span class="tijd">${x.d.kort === huidig.d.kort ? "" : x.d.kort + " "}${x.m.t}</span> · ${esc(x.m.titel)}</div>`).join("");
+  const dagIndex = Math.max(0, DAGEN.findIndex(d => d.d === vandaag));
+  if (!dagKnoppen.querySelector(".actief")) toonDag(dagIndex);
+}
+
+// Weer: live, anders de verwachting uit het onderzoek
+const WCODE = c => c >= 71 && c <= 77 ? "🌨️" : c >= 51 ? "🌧️" : c >= 3 ? "☁️" : c >= 1 ? "⛅" : "☀️";
+fetch("https://api.open-meteo.com/v1/forecast?latitude=51.225&longitude=6.776&current=temperature_2m,weather_code&hourly=precipitation_probability&forecast_hours=3&timezone=Europe%2FBerlin")
+  .then(r => r.json()).then(w => {
+    const regen = Math.max(...w.hourly.precipitation_probability);
+    document.getElementById("weer").textContent = `${WCODE(w.current.weather_code)} ${Math.round(w.current.temperature_2m)}° · ${regen}% regen komende uren`;
+  }).catch(() => {
+    const v = DATA.weer.find(x => x.datum === new Date().toLocaleDateString("sv-SE")) || DATA.weer[0];
+    document.getElementById("weer").textContent = `🌧️ ${Math.round(v.min)}–${Math.round(v.max)}° · ${v.regenkans}% regen`;
+  });
+
+// Terug naar hotel
+document.getElementById("hotel-knop").href = route(P.hotel);
+
+// Kaart
+let kaart;
+const bezocht = new Set(JSON.parse(localStorage.getItem("bezocht") || "[]"));
+const markten = DATA.plekken.filter(p => p.soort === "markt");
+function stempels() { document.getElementById("stempels").textContent = `⭐ ${markten.filter(p => bezocht.has(p.id)).length}/${markten.length} markten`; }
+function maakKaart() {
+  kaart = L.map("kaart", {zoomControl: false}).setView([51.2255, 6.7790], 15);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {maxZoom: 19, attribution: "© OpenStreetMap"}).addTo(kaart);
+  const uur = new Date().getHours() + new Date().getMinutes() / 60;
+  if (uur >= 16.5 || uur < 7.5) document.getElementById("kaart-tab").classList.add("avond");
+  for (const p of DATA.plekken) {
+    const icon = () => L.divIcon({className: "", iconSize: null,
+      html: `<div class="pin${bezocht.has(p.id) ? " ster" : ""}${p.soort === "markt" ? " m" : ""}"><span class="ic">${p.icoon}</span><span class="nm">${esc(kort(p.naam))}</span></div>`});
+    const m = L.marker([p.lat, p.lon], {icon: icon()}).addTo(kaart);
+    m.bindPopup(() => {
+      const div = document.createElement("div");
+      const dag = DAGEN.find(d => d.d === new Date().toLocaleDateString("sv-SE")) || DAGEN[1];
+      div.innerHTML = plekHtml(p, dag.zo).replace('class="plek"', "") +
+        (p.soort === "markt" ? `<div class="knoppen"><button class="knop groen">${bezocht.has(p.id) ? "⭐ Bezocht" : "☆ Hier geweest"}</button></div>` : "");
+      div.querySelector("button")?.addEventListener("click", e => {
+        bezocht.has(p.id) ? bezocht.delete(p.id) : bezocht.add(p.id);
+        localStorage.setItem("bezocht", JSON.stringify([...bezocht]));
+        m.setIcon(icon()); stempels();
+        e.target.textContent = bezocht.has(p.id) ? "⭐ Bezocht" : "☆ Hier geweest";
+      });
+      return div;
+    }, {maxWidth: 280});
+  }
+  const labels = () => { const z = kaart.getZoom(), k = document.getElementById("kaart").classList; k.toggle("verberg-labels", z < 17); k.toggle("verberg-alle", z < 15); };
+  kaart.on("zoomend", labels); labels();
+  kaart.locate({watch: false}).on("locationfound", e =>
+    L.marker(e.latlng, {icon: L.divIcon({className: "", html: '<div class="pin"><span class="ic">👫👫</span></div>'})}).addTo(kaart));
+  stempels();
+  setTimeout(() => { kaart.invalidateSize(); kaart.setView([51.2255, 6.7790], 15); }, 50);
+}
+
+// Tabs
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button, main section").forEach(x => x.classList.remove("actief"));
+  b.classList.add("actief");
+  document.getElementById(b.dataset.tab).classList.add("actief");
+  if (b.dataset.tab === "kaart-tab") { if (!kaart) maakKaart(); else kaart.invalidateSize(); }
+});
+
+// Extra: zin in
+const ZIN = {"🍽 Eten": ["eten"], "🍺 Borrelen": ["eten"], "🎄 Iets doen": ["markt", "uitje", "avond"], "☔ Binnen": ["regen"]};
+const BORREL = ["uerige","zum-schluessel","fuechschen","schumacher-goldener-kessel","eiskeller-weinbar","beuys-bar","liebe-das-leben-christmas-lounge"];
+const zin = document.getElementById("zin");
+for (const [label, soorten] of Object.entries(ZIN)) {
+  const b = document.createElement("button"); b.className = "knop"; b.textContent = label;
+  b.onclick = () => {
+    let lijst = DATA.plekken.filter(p => soorten.includes(p.soort));
+    if (label.includes("Borrel")) lijst = BORREL.filter(i => P[i]).map(i => P[i]);
+    else if (label.includes("Eten")) lijst = lijst.filter(p => !BORREL.includes(p.id));
+    const keuze = lijst.sort(() => Math.random() - .5).slice(0, 3);
+    document.getElementById("zin-uit").innerHTML = `<div class="kaartje">${keuze.map(p => plekHtml(p, "za")).join("")}</div>`;
+  };
+  zin.append(b);
+}
+const verras = document.createElement("button"); verras.className = "knop rood"; verras.textContent = "🎲 Verras ons";
+verras.onclick = () => { const l = DATA.plekken.filter(p => !["hotel","tram"].includes(p.soort)), p = l[Math.floor(Math.random() * l.length)];
+  document.getElementById("zin-uit").innerHTML = `<div class="kaartje">${plekHtml(p, "za")}</div>`; };
+zin.append(verras);
+
+// Bingo
+const OPDRACHTEN = ["Samen in het reuzenrad","Foutste kerstbal vinden","Proosten met iets nieuws","Selfie met een Köbes","Glühwein in een rare mok","Bierviltje op je glas","Sneeuw (of regen) selfie","Iets kopen in Little Tokyo","Kerstlied meezingen"];
+const gedaan = new Set(JSON.parse(localStorage.getItem("bingo") || "[]"));
+const bingo = document.getElementById("bingo");
+OPDRACHTEN.forEach((o, i) => { const b = document.createElement("button"); b.textContent = o; b.classList.toggle("ja", gedaan.has(i));
+  b.onclick = () => { gedaan.has(i) ? gedaan.delete(i) : gedaan.add(i); b.classList.toggle("ja"); localStorage.setItem("bingo", JSON.stringify([...gedaan])); };
+  bingo.append(b); });
+
+// Idee & tips
+document.getElementById("idee").href = wa("💡 Idee voor Düsseldorf: ");
+document.getElementById("tips").innerHTML = DATA.tips.map(t => `<div class="kaartje"><h3>${esc(t.titel)}</h3><div style="font-size:14px">${esc(t.tekst)}</div></div>`).join("");
+
+// Sneeuw
+const sneeuw = document.getElementById("sneeuw");
+for (let i = 0; i < 18; i++) { const s = document.createElement("i"); s.textContent = "•";
+  s.style.cssText = `left:${Math.random() * 100}%;font-size:${6 + Math.random() * 8}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
+  sneeuw.append(s); }
+
+nuEnStraks(); ververs(); setInterval(() => { nuEnStraks(); ververs(); }, 60000);
+</script>
+</body>
+</html>
