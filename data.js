@@ -281,6 +281,62 @@ const DATA = {
    "reserveren": null
   },
   {
+   "id": "altstadt-markt-flinger-strasse",
+   "naam": "Altstadt-Markt (Flinger Straße)",
+   "soort": "markt",
+   "icoon": "🎪",
+   "lat": 51.2255,
+   "lon": 6.7759,
+   "adres": "Flinger Straße / Heinrich-Heine-Platz, 40213 Düsseldorf",
+   "open": {
+    "vr": "11:00–21:00",
+    "za": "11:00–21:00",
+    "zo": "11:00–20:00"
+   },
+   "wanneer": null,
+   "prijs": null,
+   "info": "Kraampjes door de winkelstraat van de Altstadt, tussen Heinrich-Heine-Platz en de Marktplatz. Met de Art:walk-hut (kunst).",
+   "web": null,
+   "zeker": true,
+   "reserveren": null
+  },
+  {
+   "id": "schadow-markt",
+   "naam": "Schadow-Markt",
+   "soort": "markt",
+   "icoon": "🎪",
+   "lat": 51.22685,
+   "lon": 6.78379,
+   "adres": "Schadowstraße, 40212 Düsseldorf",
+   "open": {
+    "vr": "11:00–21:00",
+    "za": "11:00–21:00",
+    "zo": "11:00–20:00"
+   },
+   "wanneer": null,
+   "prijs": null,
+   "info": "Kraampjes langs de winkelstraat Schadowstraße, handig tussen het shoppen door. Met glasgraveren als cadeautje.",
+   "web": null,
+   "zeker": true,
+   "reserveren": null
+  },
+  {
+   "id": "lichterdom",
+   "naam": "Lichterdom op de Kö",
+   "soort": "uitje",
+   "icoon": "🌟",
+   "lat": 51.2229,
+   "lon": 6.7797,
+   "adres": "Königsallee, Kö-brug bij de Steinstraße, 40212 Düsseldorf",
+   "open": null,
+   "wanneer": "Elke avond verlicht, gratis",
+   "prijs": null,
+   "info": "Een koepel van lichtjes over de brug van de Kö. Mooiste foto als het donker is, vlak bij Kö on Ice.",
+   "web": null,
+   "zeker": true,
+   "reserveren": null
+  },
+  {
    "id": "takezo-ramen",
    "naam": "Takezo Ramen Bar",
    "soort": "eten",
