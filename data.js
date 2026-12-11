@@ -285,9 +285,9 @@ const DATA = {
    "naam": "Altstadt-Markt (Flinger Straße)",
    "soort": "markt",
    "icoon": "🎪",
-   "lat": 51.2255,
-   "lon": 6.7759,
-   "adres": "Flinger Straße / Heinrich-Heine-Platz, 40213 Düsseldorf",
+   "lat": 51.2256,
+   "lon": 6.7743,
+   "adres": "Flinger Straße, tussen Marktplatz en Heinrich-Heine-Platz, 40213 Düsseldorf",
    "open": {
     "vr": "11:00–21:00",
     "za": "11:00–21:00",
@@ -295,7 +295,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": null,
-   "info": "Kraampjes door de winkelstraat van de Altstadt, tussen Heinrich-Heine-Platz en de Marktplatz. Met de Art:walk-hut (kunst).",
+   "info": "Hutjes in de stijl van oude Düsseldorfse huizen, door de Flinger Straße van de Handwerker-Markt naar de Heinrich-Heine-Platz. Ontmoetingspunt: de Glühweinpyramide. Met de Art:walk-hut (kunst).",
    "web": null,
    "zeker": true,
    "reserveren": null
@@ -305,9 +305,9 @@ const DATA = {
    "naam": "Schadow-Markt",
    "soort": "markt",
    "icoon": "🎪",
-   "lat": 51.22685,
-   "lon": 6.78379,
-   "adres": "Schadowstraße, 40212 Düsseldorf",
+   "lat": 51.2271,
+   "lon": 6.7829,
+   "adres": "Schadowstraße, bij het Schauspielhaus, 40212 Düsseldorf",
    "open": {
     "vr": "11:00–21:00",
     "za": "11:00–21:00",
@@ -315,7 +315,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": null,
-   "info": "Kraampjes langs de winkelstraat Schadowstraße, handig tussen het shoppen door. Met glasgraveren als cadeautje.",
+   "info": "Kraampjes in de winkelstraat Schadowstraße, vlak bij het Schauspielhaus. Vooral om te shoppen, met glasgraveren als cadeautje.",
    "web": null,
    "zeker": true,
    "reserveren": null
