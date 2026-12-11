@@ -50,6 +50,10 @@ nav button.actief{color:var(--goud)}
 .avond .leaflet-tile-pane{filter:sepia(.3) saturate(.6) brightness(.55) hue-rotate(185deg)}
 .pin{display:flex;flex-direction:column;align-items:center;transform:translateY(-50%)}
 .pin .ic{font-size:26px;line-height:1;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.ico{display:inline-block;width:1.5em;height:1.25em;vertical-align:-.3em;background:url(iconen.png) 0 0/500% 400% no-repeat}
+.plek .ico{width:36px;height:30px;vertical-align:-9px}
+.pin .ico{width:46px;height:38px}
+.pin.m .ico{width:56px;height:47px}
 .pin .nm{background:var(--rood);color:#fff;border:1.5px solid var(--goud);border-radius:10px;padding:1px 7px;font:600 11px system-ui;white-space:nowrap;max-width:140px;overflow:hidden;text-overflow:ellipsis}
 .pin.ster .ic::after{content:"⭐";font-size:13px;position:absolute;margin:-6px 0 0 -4px}
 .verberg-labels .pin:not(.m) .nm,.verberg-alle .pin .nm{display:none}
@@ -166,11 +170,15 @@ async function ververs() {
 const route = p => `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=transit`;
 const wa = tekst => "https://wa.me/?text=" + encodeURIComponent(tekst);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Getekende icoontjes uit Firefly: plek in het 5×4-vel (rij*5 + kolom). Geen match = emoji.
+const VEL = {"🎪":0,"🔨":0,"🧚":0,"🏡":0,"🎨":0,"🎡":1,"🏭":2,"🍜":3,"🥘":4,"🌮":4,"🥩":4,"🍺":5,"🍷":6,"🏰":7,"⛸️":8,"🗼":9,
+  "🏨":10,"🚋":11,"🖼️":12,"🍰":13,"🌙":14,"🎷":15,"🥐":16,"🥨":16,"🔥":17,"🛳️":18,"🎄":19};
+const ico = p => p.icoon in VEL ? `<span class="ico" role="img" aria-label="" style="background-position:${VEL[p.icoon] % 5 * 25}% ${Math.floor(VEL[p.icoon] / 5) * 100 / 3}%"></span>` : p.icoon;
 const kort = n => n.replace(/\s*\(.*?\)\s*/g, " ").split(/[,–]/)[0].trim();
 
 function plekHtml(p, zo) {
   const open = p.open?.[zo] ? `🕑 ${esc(p.open[zo])}` : (p.wanneer ? `🕑 ${esc(p.wanneer)}` : "");
-  return `<div class="plek"><b>${p.icoon} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
+  return `<div class="plek"><b>${ico(p)} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
     <div class="meta">${open}${p.prijs && p.prijs.length < 60 ? " · " + esc(p.prijs) : ""}</div>
     ${p.info ? `<div style="font-size:14px">${esc(p.info)}</div>` : ""}
     <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${route(p)}">📍 Route</a>
@@ -280,7 +288,7 @@ function maakKaart() {
   if (uur >= 16.5 || uur < 7.5) document.getElementById("kaart-tab").classList.add("avond");
   for (const p of DATA.plekken) {
     const icon = () => L.divIcon({className: "", iconSize: null,
-      html: `<div class="pin${bezocht.has(p.id) ? " ster" : ""}${p.soort === "markt" ? " m" : ""}"><span class="ic">${p.icoon}</span><span class="nm">${esc(kort(p.naam))}</span></div>`});
+      html: `<div class="pin${bezocht.has(p.id) ? " ster" : ""}${p.soort === "markt" ? " m" : ""}"><span class="ic">${ico(p)}</span><span class="nm">${esc(kort(p.naam))}</span></div>`});
     const m = L.marker([p.lat, p.lon], {icon: icon()}).addTo(kaart);
     m.bindPopup(() => {
       const div = document.createElement("div");
