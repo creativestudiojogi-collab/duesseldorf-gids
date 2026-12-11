@@ -90,6 +90,8 @@ nav button.actief{color:var(--goud)}
 .fotos{display:flex;gap:6px;overflow-x:auto;margin:6px 0}
 .fotos:empty{display:none}
 .fotos img{display:block;width:72px;height:72px;object-fit:cover;border-radius:10px}
+.fotos .foto{position:relative;flex:none}
+.fotos .weg{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:0}
 .pin.eigen .nm{background:var(--groen)}
 #plek-knop{position:absolute;top:12px;right:12px;z-index:500;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 #route-info{top:62px!important}
@@ -258,8 +260,7 @@ function plekHtml(p, zo) {
     <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${route(p)}">📍 Route</a>
     <button class="knop" data-fotoplek="${esc(p.id)}">📸 Foto erbij</button>
     ${["hotel", "tram"].includes(p.soort) ? "" : `<a class="knop" target="_blank" rel="noopener" href="${tiktok(p)}">🔎 TikTok</a>`}
-    ${p.web ? `<a class="knop" target="_blank" rel="noopener" href="${esc(p.web)}">Website</a>` : ""}
-    <a class="knop" target="_blank" rel="noopener" href="${wa(`${kort(p.naam)}? 📍 https://maps.google.com/?q=${p.lat},${p.lon}`)}">💬 Groep</a></div></div>`;
+    ${p.web ? `<a class="knop" target="_blank" rel="noopener" href="${esc(p.web)}">Website</a>` : ""}</div></div>`;
 }
 function dagroute(m) {
   const ps = ids(m).map(i => P[i]).slice(0, 4); // Google Maps mobiel: max 3 tussenstops
@@ -316,7 +317,17 @@ async function voegFotoToe(knop, zetId) {
   knop.textContent = oud; knop.disabled = false;
 }
 const eigenFotos = pid => (EXTRA.fotos[pid] || []).map(id =>
-  `<a href="${fotoUrl(id, 1600)}" target="_blank" rel="noopener"><img src="${fotoUrl(id, 300)}" alt="Foto van ons" loading="lazy"></a>`).join("");
+  `<span class="foto"><a href="${fotoUrl(id, 1600)}" target="_blank" rel="noopener"><img src="${fotoUrl(id, 300)}" alt="Foto van ons" loading="lazy"></a><button class="weg" data-wegfoto="${esc(pid)}" data-id="${esc(id)}" aria-label="Foto weghalen">✕</button></span>`).join("");
+// Foto voor iedereen weghalen: eerst uit de app, dan naar de prullenbak van de Drive-map.
+async function wegFoto(fn, id) {
+  if (!confirm("Deze foto voor iedereen weghalen?")) return;
+  if (await wijzigExtra(fn)) fetch(API, {method: "POST", body: JSON.stringify({weg: id})}).catch(console.error);
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wegfoto]"); if (!b) return;
+  const pid = b.dataset.wegfoto, id = b.dataset.id;
+  wegFoto(x => { x.fotos[pid] = (x.fotos[pid] || []).filter(i => i !== id); }, id);
+});
 const sfeer = p => p.foto ? `<a class="sfeer" href="${esc(p.foto.pagina)}" target="_blank" rel="noopener"><img src="${esc(p.foto.url)}" alt="" loading="lazy"><small>Sfeerfoto: ${esc(p.foto.door)} · ${esc(p.foto.licentie)} · Wikimedia</small></a>` : "";
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-fotoplek]"); if (!b) return;
@@ -552,9 +563,11 @@ function toonBingo() {
   const fotos = EXTRA.bingo?.fotos || {};
   bingo.innerHTML = bingoVakjes().map((o, i) => { const f = fotos[i];
     return `<div class="vak"><button class="tik${gedaan.has(i) || f ? " ja" : ""}${f ? " foto" : ""}" data-vak="${i}"${f ? ` style="background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.5)),url('${fotoUrl(f, 400)}')"` : ""}>${esc(o)}</button>
-      <button class="cam" data-vakfoto="${i}" data-bezig="⏳" aria-label="Foto bij dit vakje">📸</button></div>`; }).join("");
+      ${f ? `<button class="cam" data-wegvakfoto="${i}" aria-label="Foto weghalen">🗑</button>` : `<button class="cam" data-vakfoto="${i}" data-bezig="⏳" aria-label="Foto bij dit vakje">📸</button>`}</div>`; }).join("");
 }
 bingo.addEventListener("click", e => {
+  const w = e.target.closest("[data-wegvakfoto]");
+  if (w) { const i = w.dataset.wegvakfoto; return wegFoto(x => { delete x.bingo?.fotos?.[i]; }, EXTRA.bingo.fotos[i]); }
   const c = e.target.closest("[data-vakfoto]"), t = e.target.closest("[data-vak]");
   if (c) return voegFotoToe(c, (x, id) => { x.bingo ||= {}; (x.bingo.fotos ||= {})[c.dataset.vakfoto] = id; });
   if (!t) return;
