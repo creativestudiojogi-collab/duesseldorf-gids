@@ -80,12 +80,36 @@ nav button.actief{color:var(--goud)}
 @keyframes val{to{transform:translateY(105vh) translateX(20px)}}
 @media (prefers-reduced-motion:reduce){#sneeuw{display:none}}
 .bingo{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.bingo button{aspect-ratio:1;border:1px solid #e6d9c2;border-radius:12px;background:#fff;font:13px/1.25 system-ui;color:var(--inkt);padding:6px}
-.bingo button.ja{background:var(--groen);color:#fff}
 .zin{display:flex;flex-wrap:wrap;gap:6px}
 .pen{position:absolute;top:10px;right:10px;border:0;background:var(--papier);border-radius:50%;width:34px;height:34px;font-size:15px}
 .bewerk label{display:block;font:600 13px system-ui;color:var(--zacht);margin:6px 0}
 .bewerk input,.bewerk textarea{display:block;width:100%;font:16px system-ui;border:1px solid #e6d2a8;border-radius:10px;padding:8px;margin-top:3px;background:#fff}
+.sfeer{display:block;margin:0 0 6px;color:inherit;text-decoration:none}
+.sfeer img{display:block;width:100%;height:130px;object-fit:cover;border-radius:12px;background:var(--papier)}
+.sfeer small{display:block;font-size:10px;color:var(--zacht);margin-top:2px}
+.fotos{display:flex;gap:6px;overflow-x:auto;margin:6px 0}
+.fotos:empty{display:none}
+.fotos img{display:block;width:72px;height:72px;object-fit:cover;border-radius:10px}
+.pin.eigen .nm{background:var(--groen)}
+#plek-knop{position:absolute;top:12px;right:12px;z-index:500;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#route-info{top:62px!important}
+#plek-paneel{position:absolute;left:8px;right:8px;bottom:8px;z-index:700;max-height:72%;overflow:auto;display:none;margin:0}
+#plek-paneel.aan{display:block}
+#plek-paneel h3{margin:0 0 4px}
+.zoekrij{display:flex;gap:6px}
+.bewerk .zoekrij input{width:auto;flex:1;margin:0}
+.zoekuit button{display:block;width:100%;text-align:left;margin:4px 0;padding:8px;border:1px solid #e6d2a8;border-radius:10px;background:#fff;font:14px system-ui;color:var(--inkt)}
+.icoonkeus{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:4px 0 8px}
+.icoonkeus label{display:flex;justify-content:center;align-items:center;height:46px;margin:0;border:1.5px solid #e6d2a8;border-radius:10px;background:#fff;font-size:22px}
+.icoonkeus input{display:none}
+.icoonkeus label:has(input:checked){border-color:var(--rood);box-shadow:0 0 0 2px var(--rood);background:var(--papier)}
+.icoonkeus .ico{width:40px;height:33px}
+.bingo .vak{position:relative;aspect-ratio:1}
+.bingo .tik{width:100%;height:100%;border:1px solid #e6d9c2;border-radius:12px;background:#fff center/cover;font:13px/1.25 system-ui;color:var(--inkt);padding:6px 6px 22px}
+.bingo .tik.ja{background-color:var(--groen);color:#fff}
+.bingo .tik.foto{color:#fff;text-shadow:0 1px 3px #000;font-weight:600}
+.bingo .cam{position:absolute;right:5px;bottom:5px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(255,255,255,.9);font-size:14px;padding:0}
+.idee{padding-right:52px;font-size:15px}
 footer{font-size:12px;color:var(--zacht);text-align:center;padding:20px 0 6px}
 </style>
 </head>
@@ -110,6 +134,19 @@ footer{font-size:12px;color:var(--zacht);text-align:center;padding:20px 0 6px}
   <section id="kaart-tab">
     <div id="kaart"></div>
     <div id="stempels"></div>
+    <button class="knop rood" id="plek-knop">＋ Plek</button>
+    <form id="plek-paneel" class="kaartje bewerk" autocomplete="off">
+      <h3>Plek toevoegen</h3>
+      <label>Zoek een adres of naam</label>
+      <div class="zoekrij"><input name="zoek" placeholder="Bijv. Bolkerstraße 20" enterkeyhint="search"><button type="button" class="knop" data-zoek>Zoek</button></div>
+      <div class="zoekuit"></div>
+      <p class="meta" id="plek-waar">Of tik op de kaart waar het is.</p>
+      <label>Naam<input name="naam" required maxlength="60"></label>
+      <label>Icoon</label>
+      <div class="icoonkeus"></div>
+      <label>Notitie<textarea name="notitie" rows="2" maxlength="300"></textarea></label>
+      <div class="knoppen"><button class="knop rood">Bewaar voor iedereen</button><button type="button" class="knop" data-annuleer>Annuleer</button></div>
+    </form>
     <div id="route-info"><span></span><button aria-label="Route wissen">✕</button></div>
   </section>
 
@@ -119,16 +156,20 @@ footer{font-size:12px;color:var(--zacht);text-align:center;padding:20px 0 6px}
     <div class="zin" id="zin"></div>
     <div id="zin-uit"></div>
     <h2>Kerstbingo</h2>
-    <p class="meta">Per stel, op je eigen telefoon. Tik een vakje als het gelukt is.</p>
+    <p class="meta">Tik een vakje als het gelukt is (per telefoon). Met 📸 zet je er een foto bij: die ziet iedereen, en dan is het vakje voor iedereen gelukt.</p>
     <div class="bingo" id="bingo"></div>
+    <div class="knoppen"><button class="knop" id="bingo-pen">✏️ Vakjes aanpassen</button></div>
+    <div id="bingo-bewerk"></div>
     <h2>Onze foto's</h2>
     <p class="meta">Eén gedeeld album voor ons vieren. Foto's toevoegen met de ＋ in Google Foto's.</p>
     <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="https://photos.app.goo.gl/4Wewgb18mCoJMwYv8">📸 Open het fotoalbum</a></div>
     <h2>Zelf een idee?</h2>
-    <div class="knoppen"><a class="knop groen" id="idee" href="#">💬 Stuur een idee naar de groep</a></div>
+    <form id="idee-form" class="bewerk"><input name="tekst" placeholder="Bijv. nog naar de Rheinturm bij donker" required maxlength="200">
+      <div class="knoppen"><button class="knop groen">💡 Zet erbij</button></div></form>
+    <div id="ideeen"></div>
     <h2>Tips</h2>
     <div id="tips"></div>
-    <footer>Privé-gids voor vier, geen tracking. Kaart © OpenStreetMap. Weer: Open-Meteo.</footer>
+    <footer>Privé-gids voor vier, geen tracking. Kaart © OpenStreetMap. Weer: Open-Meteo. Sfeerfoto's: Wikimedia Commons, maker bij elke foto.</footer>
   </section>
 </main>
 <a class="knop rood" id="hotel-knop" target="_blank" rel="noopener">🏨 Terug naar hotel</a>
@@ -140,6 +181,7 @@ footer{font-size:12px;color:var(--zacht);text-align:center;padding:20px 0 6px}
   <button data-tab="extra"><span>✨</span>Extra</button>
 </nav>
 
+<input type="file" accept="image/*" id="foto-kies" hidden>
 <script src="data.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -197,10 +239,12 @@ const kort = n => n.replace(/\s*\(.*?\)\s*/g, " ").split(/[,–]/)[0].trim();
 
 function plekHtml(p, zo) {
   const open = p.open?.[zo] ? `🕑 ${esc(p.open[zo])}` : (p.wanneer ? `🕑 ${esc(p.wanneer)}` : "");
-  return `<div class="plek"><b>${ico(p)} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
+  return `<div class="plek">${sfeer(p)}<b>${ico(p)} ${esc(kort(p.naam))}</b>${p.zeker === false ? '<span class="let-op">even checken</span>' : ""}
     <div class="meta">${open}${p.prijs && p.prijs.length < 60 ? " · " + esc(p.prijs) : ""}</div>
     ${p.info ? `<div style="font-size:14px">${esc(p.info)}</div>` : ""}
+    <div class="fotos" data-fotos="${esc(p.id)}">${eigenFotos(p.id)}</div>
     <div class="knoppen"><a class="knop rood" target="_blank" rel="noopener" href="${route(p)}">📍 Route</a>
+    <button class="knop" data-fotoplek="${esc(p.id)}">📸 Foto erbij</button>
     ${p.web ? `<a class="knop" target="_blank" rel="noopener" href="${esc(p.web)}">Website</a>` : ""}
     <a class="knop" target="_blank" rel="noopener" href="${wa(`${kort(p.naam)}? 📍 https://maps.google.com/?q=${p.lat},${p.lon}`)}">💬 Groep</a></div></div>`;
 }
@@ -221,6 +265,51 @@ function momentHtml(m, dag, groot) {
 // Tijdlijn
 const dagKnoppen = document.getElementById("dagknoppen");
 let dagNr = 0, bewerk = -1;   // bewerk: index, "nieuw" of -1
+
+// Extra's van iedereen (cel B1 via hetzelfde script): ideeën, bingo, eigen plekken en foto-id's per plek.
+const leegExtra = () => ({ideeen: [], bingo: {vakjes: null, fotos: {}}, plekken: [], fotos: {}});
+const vulExtra = x => ({...leegExtra(), ...(x && typeof x === "object" && !Array.isArray(x) ? x : {})});
+let EXTRA = vulExtra(JSON.parse(localStorage.getItem("extra-cache") || "null"));
+const haalExtra = async () => vulExtra(await fetch(API + "?wat=extra").then(r => r.json()));
+function zetExtra(x) { EXTRA = x; localStorage.setItem("extra-cache", JSON.stringify(x)); toonExtra(); }
+// Net als bij de tijdlijn: nieuwste versie ophalen, wijzigen en terugzetten.
+async function wijzigExtra(fn) {
+  try {
+    const x = await haalExtra(); fn(x);
+    const r = await fetch(API, {method: "POST", body: JSON.stringify(x)}).then(r => r.text());
+    if (r !== "ok") throw new Error(r);
+    zetExtra(x); return true;
+  } catch (e) { console.error(e); alert("Niet opgeslagen. Geen internet? Probeer het zo nog eens."); return false; }
+}
+async function verversExtra() { try { const x = await haalExtra(); if (JSON.stringify(x) !== JSON.stringify(EXTRA)) zetExtra(x); } catch {} }
+
+// Eigen foto's: verkleind tot max 1280 px, opgeslagen in de Drive-map; hier bewaren we alleen het id.
+const fotoUrl = (id, w) => `https://drive.google.com/thumbnail?id=${encodeURIComponent(id)}&sz=w${w}`;
+const kiezer = document.getElementById("foto-kies");
+const kiesFoto = () => new Promise(res => { kiezer.value = ""; kiezer.onchange = () => res(kiezer.files[0]); kiezer.click(); });
+async function uploadFoto(file) {
+  const img = await createImageBitmap(file), s = Math.min(1, 1280 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement("canvas"), {width: Math.round(img.width * s), height: Math.round(img.height * s)});
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  const id = await fetch(API, {method: "POST", body: JSON.stringify({foto: c.toDataURL("image/jpeg", .8).split(",")[1]})}).then(r => r.text());
+  if (!/^[\w-]{20,}$/.test(id)) throw new Error(id);
+  return id;
+}
+async function voegFotoToe(knop, zetId) {
+  const f = await kiesFoto(); if (!f) return;
+  const oud = knop.textContent; knop.textContent = knop.dataset.bezig || "⏳ Uploaden…"; knop.disabled = true;
+  try { const id = await uploadFoto(f); await wijzigExtra(x => zetId(x, id)); }
+  catch (e) { console.error(e); alert("Foto niet gelukt. Geen internet? Probeer het zo nog eens."); }
+  knop.textContent = oud; knop.disabled = false;
+}
+const eigenFotos = pid => (EXTRA.fotos[pid] || []).map(id =>
+  `<a href="${fotoUrl(id, 1600)}" target="_blank" rel="noopener"><img src="${fotoUrl(id, 300)}" alt="Foto van ons" loading="lazy"></a>`).join("");
+const sfeer = p => p.foto ? `<a class="sfeer" href="${esc(p.foto.pagina)}" target="_blank" rel="noopener"><img src="${esc(p.foto.url)}" alt="" loading="lazy"><small>Sfeerfoto: ${esc(p.foto.door)} · ${esc(p.foto.licentie)} · Wikimedia</small></a>` : "";
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-fotoplek]"); if (!b) return;
+  const pid = b.dataset.fotoplek;
+  voegFotoToe(b, (x, id) => (x.fotos[pid] ||= []).push(id));
+});
 const formHtml = m => `<form class="kaartje bewerk"><label>Tijd<input type="time" name="t" value="${m.t}" required></label>
   <label>Wat<input name="titel" value="${esc(m.titel)}" required></label><label>Notitie<textarea name="tekst" rows="3">${esc(m.tekst)}</textarea></label>
   <div class="knoppen"><button class="knop rood">Bewaar</button><button type="button" class="knop" data-weg>🗑 Weg</button><button type="button" class="knop" data-annuleer>Annuleer</button></div></form>`;
@@ -325,6 +414,8 @@ function maakKaart() {
   }
   const labels = () => { const z = kaart.getZoom(), k = document.getElementById("kaart").classList; k.toggle("verberg-labels", z < 17); k.toggle("verberg-alle", z < 15); };
   kaart.on("zoomend", labels); labels();
+  kaart.on("click", e => { if (paneel.classList.contains("aan")) kies(e.latlng.lat, e.latlng.lng, "Gekozen op de kaart"); });
+  toonEigenPlekken();
   kaart.locate({watch: false}).on("locationfound", e =>
     L.marker(e.latlng, {icon: L.divIcon({className: "", html: '<div class="pin"><span class="ic">👫👫</span></div>'})}).addTo(kaart));
   stempels();
@@ -350,6 +441,65 @@ document.addEventListener("click", async e => {
   routeInfo.firstElementChild.textContent = `${tekst} · ${ps.map(p => kort(p.naam)).join(" → ")}`;
   routeInfo.classList.add("aan");
   setTimeout(() => kaart.fitBounds(routeLijn.getBounds(), {padding: [50, 50]}), 100);   // na de setView van maakKaart
+});
+
+// Eigen plekken: zoeken op adres (OpenStreetMap) of tikken op de kaart, met een icoon naar keuze.
+const ICOONKEUS = ["🎪","🎡","🍜","🥘","🍺","🍷","⛸️","🖼️","🍰","🥨","🔥","🎄","🌙","🎷","🛳️","📍","⭐","🛍️","☕","❤️"];
+let eigenLaag, keuze = null, keuzePin = null;
+function toonEigenPlekken() {
+  eigenLaag?.remove(); eigenLaag = L.layerGroup().addTo(kaart);
+  for (const p of EXTRA.plekken) {
+    L.marker([p.lat, p.lon], {icon: L.divIcon({className: "", iconSize: null,
+      html: `<div class="pin eigen"><span class="ic">${ico(p)}</span><span class="nm">${esc(p.naam)}</span></div>`})}).addTo(eigenLaag)
+      .bindPopup(() => { const div = document.createElement("div");
+        div.innerHTML = plekHtml(p, "za").replace('class="plek"', "") + `<div class="knoppen"><button class="knop" data-wegplek="${esc(p.id)}">🗑 Weg van de kaart</button></div>`;
+        return div; }, {maxWidth: 280});
+  }
+}
+const paneel = document.getElementById("plek-paneel"), waar = document.getElementById("plek-waar");
+paneel.querySelector(".icoonkeus").innerHTML = ICOONKEUS.map((c, i) =>
+  `<label><input type="radio" name="icoon" value="${c}"${i ? "" : " checked"}>${ico({icoon: c})}</label>`).join("");
+function kies(lat, lon, tekst) {
+  keuze = {lat, lon}; keuzePin?.remove();
+  keuzePin = L.circleMarker([lat, lon], {radius: 12, color: "#a3262a", weight: 3}).addTo(kaart);
+  kaart.setView([lat, lon], Math.max(kaart.getZoom(), 16));
+  waar.textContent = "✓ " + tekst;
+}
+function sluitPaneel() {
+  paneel.classList.remove("aan"); paneel.reset(); keuze = null; keuzePin?.remove();
+  paneel.querySelector(".zoekuit").innerHTML = ""; waar.textContent = "Of tik op de kaart waar het is.";
+}
+document.getElementById("plek-knop").onclick = () => paneel.classList.add("aan");
+async function zoekAdres() {
+  const q = paneel.zoek.value.trim(), uit = paneel.querySelector(".zoekuit"); if (!q) return;
+  uit.textContent = "Zoeken…";
+  try {
+    const l = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=de&viewbox=6.68,51.32,6.94,51.12&bounded=1&q=${encodeURIComponent(q)}`).then(r => r.json());
+    uit.innerHTML = l.length ? l.map(x => `<button type="button" data-lat="${+x.lat}" data-lon="${+x.lon}" data-naam="${esc(x.name || "")}">${esc(x.display_name.split(", ").slice(0, 3).join(", "))}</button>`).join("")
+      : "Niets gevonden in Düsseldorf. Tik anders op de kaart.";
+  } catch { uit.textContent = "Zoeken lukt nu niet. Tik op de kaart waar het is."; }
+}
+paneel.addEventListener("click", e => {
+  if (e.target.closest("[data-annuleer]")) return sluitPaneel();
+  if (e.target.closest("[data-zoek]")) return zoekAdres();
+  const r = e.target.closest("[data-lat]"); if (!r) return;
+  kies(+r.dataset.lat, +r.dataset.lon, r.textContent);
+  if (!paneel.naam.value) paneel.naam.value = r.dataset.naam;
+  paneel.querySelector(".zoekuit").innerHTML = "";
+});
+paneel.zoek.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); zoekAdres(); } });
+paneel.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!keuze) return alert("Zoek eerst het adres, of tik op de kaart waar het is.");
+  const f = new FormData(paneel), knop = paneel.querySelector("button:not([type])");
+  const p = {id: "eigen-" + Date.now(), naam: f.get("naam").trim(), icoon: f.get("icoon"), info: f.get("notitie").trim(), lat: keuze.lat, lon: keuze.lon};
+  knop.textContent = "Bewaren…";
+  if (await wijzigExtra(x => x.plekken.push(p))) sluitPaneel();
+  knop.textContent = "Bewaar voor iedereen";
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-wegplek]"); if (!b || !confirm("Deze plek voor iedereen van de kaart halen?")) return;
+  kaart.closePopup(); wijzigExtra(x => { x.plekken = x.plekken.filter(q => q.id !== b.dataset.wegplek); });
 });
 
 // Tabs
@@ -382,14 +532,57 @@ zin.append(verras);
 
 // Bingo
 const OPDRACHTEN = ["Samen in het reuzenrad","Foutste kerstbal vinden","Proosten met iets nieuws","Selfie met een Köbes","Glühwein in een rare mok","Bierviltje op je glas","Sneeuw (of regen) selfie","Iets kopen in Little Tokyo","Kerstlied meezingen"];
-const gedaan = new Set(JSON.parse(localStorage.getItem("bingo") || "[]"));
-const bingo = document.getElementById("bingo");
-OPDRACHTEN.forEach((o, i) => { const b = document.createElement("button"); b.textContent = o; b.classList.toggle("ja", gedaan.has(i));
-  b.onclick = () => { gedaan.has(i) ? gedaan.delete(i) : gedaan.add(i); b.classList.toggle("ja"); localStorage.setItem("bingo", JSON.stringify([...gedaan])); };
-  bingo.append(b); });
+const gedaan = new Set(JSON.parse(localStorage.getItem("bingo") || "[]"));   // afvinken per telefoon
+const bingo = document.getElementById("bingo"), bingoBewerk = document.getElementById("bingo-bewerk");
+const bingoVakjes = () => EXTRA.bingo?.vakjes || OPDRACHTEN;
+function toonBingo() {
+  const fotos = EXTRA.bingo?.fotos || {};
+  bingo.innerHTML = bingoVakjes().map((o, i) => { const f = fotos[i];
+    return `<div class="vak"><button class="tik${gedaan.has(i) || f ? " ja" : ""}${f ? " foto" : ""}" data-vak="${i}"${f ? ` style="background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.5)),url('${fotoUrl(f, 400)}')"` : ""}>${esc(o)}</button>
+      <button class="cam" data-vakfoto="${i}" data-bezig="⏳" aria-label="Foto bij dit vakje">📸</button></div>`; }).join("");
+}
+bingo.addEventListener("click", e => {
+  const c = e.target.closest("[data-vakfoto]"), t = e.target.closest("[data-vak]");
+  if (c) return voegFotoToe(c, (x, id) => { x.bingo ||= {}; (x.bingo.fotos ||= {})[c.dataset.vakfoto] = id; });
+  if (!t) return;
+  const i = +t.dataset.vak, f = EXTRA.bingo?.fotos?.[i];
+  if (f) return window.open(fotoUrl(f, 1600), "_blank", "noopener");
+  gedaan.has(i) ? gedaan.delete(i) : gedaan.add(i); localStorage.setItem("bingo", JSON.stringify([...gedaan])); toonBingo();
+});
+document.getElementById("bingo-pen").onclick = () => {
+  bingoBewerk.innerHTML = `<form class="kaartje bewerk">${bingoVakjes().map((o, i) => `<label>Vakje ${i + 1}<input name="v" value="${esc(o)}" required maxlength="40"></label>`).join("")}
+    <div class="knoppen"><button class="knop rood">Bewaar voor iedereen</button><button type="button" class="knop" data-annuleer>Annuleer</button><button type="button" class="knop" data-origineel>↺ Origineel</button></div></form>`;
+  bingoBewerk.querySelector("input").focus();
+};
+bingoBewerk.addEventListener("click", e => {
+  if (e.target.closest("[data-annuleer]")) bingoBewerk.innerHTML = "";
+  if (e.target.closest("[data-origineel]")) bingoBewerk.querySelectorAll("input").forEach((x, i) => x.value = OPDRACHTEN[i]);
+});
+bingoBewerk.addEventListener("submit", async e => {
+  e.preventDefault(); const v = new FormData(e.target).getAll("v").map(x => x.trim());
+  e.target.querySelector("button").textContent = "Bewaren…";
+  if (await wijzigExtra(x => { x.bingo ||= {}; x.bingo.vakjes = v; })) bingoBewerk.innerHTML = "";
+});
 
 // Idee & tips
-document.getElementById("idee").href = wa("💡 Idee voor Düsseldorf: ");
+const ideeForm = document.getElementById("idee-form"), ideeEl = document.getElementById("ideeen");
+function toonIdeeen() {
+  ideeEl.innerHTML = EXTRA.ideeen.map(x => `<div class="kaartje idee">💡 ${esc(x.tekst)}<button class="pen" data-wegidee="${+x.id}" aria-label="Idee weghalen">🗑</button></div>`).join("");
+}
+ideeForm.addEventListener("submit", async e => {
+  e.preventDefault(); const tekst = ideeForm.tekst.value.trim(), knop = ideeForm.querySelector("button");
+  knop.textContent = "Bewaren…";
+  if (await wijzigExtra(x => x.ideeen.push({id: Date.now(), tekst}))) ideeForm.reset();
+  knop.textContent = "💡 Zet erbij";
+});
+ideeEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-wegidee]"); if (!b || !confirm("Dit idee voor iedereen weghalen?")) return;
+  wijzigExtra(x => { x.ideeen = x.ideeen.filter(i => i.id !== +b.dataset.wegidee); });
+});
+function toonExtra() {
+  document.querySelectorAll("[data-fotos]").forEach(el => el.innerHTML = eigenFotos(el.dataset.fotos));
+  toonBingo(); toonIdeeen(); if (eigenLaag) toonEigenPlekken();
+}
 document.getElementById("tips").innerHTML = DATA.tips.map(t => `<div class="kaartje"><h3>${esc(t.titel)}</h3><div style="font-size:14px">${esc(t.tekst)}</div></div>`).join("");
 
 // Sneeuw
@@ -398,7 +591,7 @@ for (let i = 0; i < 18; i++) { const s = document.createElement("i"); s.textCont
   s.style.cssText = `left:${Math.random() * 100}%;font-size:${6 + Math.random() * 8}px;animation-duration:${8 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s`;
   sneeuw.append(s); }
 
-nuEnStraks(); ververs(); setInterval(() => { nuEnStraks(); ververs(); }, 60000);
+toonExtra(); nuEnStraks(); ververs(); verversExtra(); setInterval(() => { nuEnStraks(); ververs(); verversExtra(); }, 60000);
 </script>
 </body>
 </html>
