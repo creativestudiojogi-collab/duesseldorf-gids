@@ -22,7 +22,7 @@ const DATA = {
   },
   {
    "id": "handwerker-markt-marktplatz",
-   "naam": "Handwerker-Markt op de Marktplatz (bij het Rathaus)",
+   "naam": "Handwerker-Markt op de Marktplatz (bij het stadhuis)",
    "soort": "markt",
    "icoon": "🔨",
    "lat": 51.22585,
@@ -35,7 +35,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": "Gratis toegang",
-   "info": "Kijk hoe smeden, glasblazers en houtdraaiers aan het werk zijn, tussen kramen in de kleuren van het bakstenen renaissance-Rathaus. Drink (witte) Glühwein bij de Schwarzwaldhütte van Weingut Herbert Engist en eet Flammkuchen (reken op een rij in het weekend), currywurst of vers Laugengebäck.",
+   "info": "Kijk hoe smeden, glasblazers en houtdraaiers aan het werk zijn, tussen kramen in de kleuren van het bakstenen renaissance-stadhuis. Drink (witte) Glühwein bij de Schwarzwaldhütte van wijnboer Herbert Engist en eet Flammkuchen (dunne Elzasser pizza) (reken op een rij in het weekend), currywurst of vers Laugengebäck (pretzelbrood).",
    "web": "https://www.visitduesseldorf.de/erleben/veranstaltungen/weihnachtsmarkt-duesseldorf",
    "zeker": true,
    "reserveren": null
@@ -154,8 +154,8 @@ const DATA = {
     "zo": "vanaf 14:00 (eindtijd niet vermeld; collectie tot 18:00)"
    },
    "wanneer": null,
-   "prijs": "Markt: geen entree vermeld; 'Kaffee – Kuchen – Kunst' €10 p.p. (koffie, taart, rondleiding 60 min)",
-   "info": "Kleine buurtmarkt bij een kunstcollectie in een oude fabriek: Glühwein of alcoholvrije appelpunch, Belgische wafels, burgers en braadworst van Bulle en Belgische friet van Friterie Danielle, plus kramen met ambacht, sieraden en decoratie. Combineer met de jubileumtentoonstelling '10 Jahre Sammlung Philara' of 'Kaffee – Kuchen – Kunst' (za/zo 15:00).",
+   "prijs": "Markt: geen entree vermeld; 'Kaffee – Kuchen – Kunst' (koffie, taart en kunst) €10 p.p. (koffie, taart, rondleiding 60 min)",
+   "info": "Kleine buurtmarkt bij een kunstcollectie in een oude fabriek: Glühwein of alcoholvrije appelpunch, Belgische wafels, burgers en braadworst van Bulle en Belgische friet van Friterie Danielle, plus kramen met ambacht, sieraden en decoratie. Combineer met de jubileumtentoonstelling '10 Jahre Sammlung Philara' of 'Kaffee – Kuchen – Kunst' (koffie, taart en kunst) (za/zo 15:00).",
    "web": "https://www.philara.de/de/programm",
    "zeker": false,
    "reserveren": "Niet voor de markt; 'Kaffee – Kuchen – Kunst' ter plekke of via de onlineshop van Philara"
@@ -202,7 +202,7 @@ const DATA = {
   },
   {
    "id": "koe-on-ice-winterwelt",
-   "naam": "Kö on Ice – DEG Winterwelt (schaatsen en Eisstockschießen)",
+   "naam": "Kö on Ice – DEG Winterwelt (schaatsen en ijsstokschieten)",
    "soort": "uitje",
    "icoon": "⛸️",
    "lat": 51.22598,
@@ -214,8 +214,8 @@ const DATA = {
     "zo": "11:00–21:00"
    },
    "wanneer": null,
-   "prijs": "Schaatsen €9 p.p., schaatshuur €6; Eisstockschießen vanaf €50 (prijs per baan/slot niet duidelijk op de ticketsite)",
-   "info": "Met z'n vieren een baan huren voor Eisstockschießen (Duits curling, op kunststof), of gewoon schaatsen op echt ijs midden op de Kö. Daarna Altbier en stevige kost in de Füchschen-Alm, de berghut van brouwerij Füchschen (beneden braadworst en soep, boven restaurant).",
+   "prijs": "Schaatsen €9 p.p., schaatshuur €6; een baan voor ijsstokschieten vanaf €50 (prijs per baan/slot niet duidelijk op de ticketsite)",
+   "info": "Met z'n vieren een baan huren voor ijsstokschieten (Eisstockschießen: een soort curling, je schuift een 'stok' met handvat naar een doel), of gewoon schaatsen op echt ijs midden op de Kö. Daarna Altbier en stevige kost in de Füchschen-Alm, de berghut van brouwerij Füchschen (beneden braadworst en soep, boven restaurant).",
    "web": "https://www.deg-winterwelt.de",
    "zeker": true,
    "reserveren": "Eisstock-baan: https://winterwelt-duesseldorf.ticket.io (za 12 en zo 13 dec 11:00 stonden er nog plekken; vr 11 dec stond er niets). Füchschen-Alm-tafel: deg-winterwelt.de/reservieren of reservierung@fuechschen-alm.de (niet verplicht, wel een gegarandeerde plek)"
@@ -315,7 +315,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": null,
-   "info": "Kraampjes in de winkelstraat Schadowstraße, vlak bij het Schauspielhaus. Vooral om te shoppen, met glasgraveren als cadeautje.",
+   "info": "Kraampjes in de winkelstraat Schadowstraße, vlak bij de schouwburg (Schauspielhaus). Vooral om te shoppen, met glasgraveren als cadeautje.",
    "web": null,
    "zeker": true,
    "reserveren": null
@@ -471,7 +471,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": "€",
-   "info": "Het bekendste Altbier-brouwhuis van de Altstadt, waar de Köbes ongevraagd steeds een vers Uerige Alt neerzet. Eet er iets eenvoudigs bij van de weekkaart, zoals Krüstchen-goulash met Röggelchen (€9,40, do en zo) of op zaterdag erwtensoep met Eisbein (€7,20).",
+   "info": "Het bekendste brouwhuis voor Altbier (het donkere bier van Düsseldorf) van de Altstadt, waar de Köbes (ober) ongevraagd steeds een vers Uerige Alt neerzet. Eet er iets eenvoudigs bij van de weekkaart, zoals goulash met een roggebroodje (Krüstchen met Röggelchen) (€9,40, do en zo) of op zaterdag erwtensoep met Eisbein (varkensschenkel) (€7,20).",
    "web": "https://www.uerige.de",
    "zeker": true,
    "reserveren": "Het formulier op https://www.uerige.de/reservierung is pas voor groepen vanaf 6 personen, en voor de volgende dag kan het alleen telefonisch (+49 211 866990). Met z'n vieren gewoon binnenlopen."
@@ -511,7 +511,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": "€–€€",
-   "info": "Familiebrouwerij aan de gezellige Ratinger Straße: Füchschen Alt voor €3,10 per 0,25 l, en in december ook het Füchschen Weihnachtsbier (5,5%). Eten: ovenverse Schweinshaxe (€24,90) of Sauerbraten (€23,50); op zaterdag is de dagschotel erwtensoep (€9,80).",
+   "info": "Familiebrouwerij aan de gezellige Ratinger Straße: Füchschen Alt voor €3,10 per 0,25 l, en in december ook het Füchschen Weihnachtsbier (kerstbier, 5,5%). Eten: ovenverse Schweinshaxe (varkensschenkel) (€24,90) of Sauerbraten (zuurvlees) (€23,50); op zaterdag is de dagschotel erwtensoep (€9,80).",
    "web": "https://www.fuechschen.de",
    "zeker": true,
    "reserveren": "Binnenlopen mag, maar op drukke momenten raden ze reserveren aan: tel. +49 211 1374716 of +49 211 137470."
@@ -531,7 +531,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": "€",
-   "info": "De Altstadt-zaak van Schumacher, schuin tegenover Zum Schlüssel: drink het Schumacher Alt en probeer ook het 1838er. Het Stammhaus aan de Oststraße 123 heeft deze winter vier versierde houten 'Hüüsken' in de binnentuin (tot 6 personen, minstens 3 dagen vooraf bestellen).",
+   "info": "De Altstadt-zaak van Schumacher, schuin tegenover Zum Schlüssel: drink het Schumacher Alt en probeer ook het 1838er. De hoofdvestiging (Stammhaus) aan de Oststraße 123 heeft deze winter vier versierde houten 'Hüüsken' (huisjes) in de binnentuin (tot 6 personen, minstens 3 dagen vooraf bestellen).",
    "web": "https://schumacher-alt.de",
    "zeker": true,
    "reserveren": "Telefonisch: +49 211 326007 (Goldener Kessel) of +49 211 8289020 (algemeen). Geen online formulier voor tafels gevonden."
@@ -571,7 +571,7 @@ const DATA = {
    },
    "wanneer": null,
    "prijs": "€",
-   "info": "Bistro in de Carlstadt waar Düsseldorfers al generaties lang ontbijten, vlak bij de Rijn. Ontbijt tot 15:00, bijvoorbeeld het 'Kleines Frühstück' met croissant, brood, Gouda, ei en yoghurt met fruit (€13,90) of Bratkartoffeln met twee spiegeleieren (€11,10).",
+   "info": "Bistro in de Carlstadt waar Düsseldorfers al generaties lang ontbijten, vlak bij de Rijn. Ontbijt tot 15:00, bijvoorbeeld het 'Kleines Frühstück' (klein ontbijt) met croissant, brood, Gouda, ei en yoghurt met fruit (€13,90) of gebakken aardappels (Bratkartoffeln) met twee spiegeleieren (€11,10).",
    "web": "https://www.bistro-zicke.de",
    "zeker": true,
    "reserveren": "In het weekend en op feestdagen kun je tussen 09:00 en 18:00 niet reserveren, dus gewoon binnenlopen. Tel. +49 211 324056."
@@ -722,7 +722,9 @@ const DATA = {
    "lon": 6.8071071,
    "adres": "Am Hülserhof 57, 40472 Düsseldorf",
    "info": "Gratis voor hotelgasten. Ruim 330 plaatsen op een open en een overdekt parkeerdek; reserveren is niet nodig. 8 laadpalen (11 kW, €0,70 per kWh).",
-   "zeker": true
+   "zeker": true,
+   "prijs": null,
+   "wanneer": null
   },
   {
    "id": "tram-hotel",
@@ -732,17 +734,21 @@ const DATA = {
    "lat": 51.274455,
    "lon": 6.807101,
    "info": "Vr middag en vroege avond elke 10 min (tot ±20:00), daarna elke 15 min. Za overdag (09:00–20:00) elke 10 min, 's avonds elke 15 min. Terug vanaf Schadowstraße na 22:30 elke 15 min (:11, :26, :41, :56).",
-   "zeker": true
+   "zeker": true,
+   "prijs": null,
+   "wanneer": null
   },
   {
    "id": "tram-stad",
-   "naam": "Schadowstraße (winkelstraat, 4 min lopen naar de Kö, 7 min naar Heinrich-Heine-Allee/Altstadt; of 1 halte U-Bahn, bijv. U73/U83)",
+   "naam": "Schadowstraße (winkelstraat, 4 min lopen naar de Kö, 7 min naar Heinrich-Heine-Allee/Altstadt; of 1 halte metro (U-Bahn), bijv. U73/U83)",
    "soort": "tram",
    "icoon": "🚋",
    "lat": 51.226617,
    "lon": 6.783394,
    "info": "Vr→za én za→zo: laatste 701 vanaf Schadowstraße om 00:56 (aankomst DOME/Am Hülserhof ±01:18). Vanaf Heinrich-Heine-Allee: U71 00:52 → Heinrichstraße, 701 01:07 → hotel 01:18. Daarna pas weer ±04:06 vanaf Schadowstraße (aankomst 04:28); geen nachtbus gevonden, dus later = taxi.",
-   "zeker": true
+   "zeker": true,
+   "prijs": null,
+   "wanneer": null
   }
  ],
  "tips": [
@@ -760,7 +766,7 @@ const DATA = {
   },
   {
    "titel": "Na sluiting van de markten loopt de Altstadt vol",
-   "tekst": "Op de derde adventszaterdag van 2024 trokken de bezoekers na sluiting van de markten massaal de Altstadt in. Reserveer je diner of ga vóór 21:00 naar het Brauhaus."
+   "tekst": "Op de derde adventszaterdag van 2024 trokken de bezoekers na sluiting van de markten massaal de Altstadt in. Reserveer je diner of ga vóór 21:00 naar een brouwerijcafé (Brauhaus)."
   },
   {
    "titel": "Rustigere markten",
@@ -768,15 +774,15 @@ const DATA = {
   },
   {
    "titel": "Glühweinprijzen 2026",
-   "tekst": "Een Glühwein kost meestal €5; het goedkoopst (€4) bij Düsseltreff achter Kö-Bogen, de Weihnachtsstube voor het Schauspielhaus en de Heiße Cocktailbar op Kö-Bogen II. Bij Düsseltreff kost een Alt €3."
+   "tekst": "Een Glühwein kost meestal €5; het goedkoopst (€4) bij Düsseltreff achter Kö-Bogen, de kerstkraam Weihnachtsstube voor de schouwburg (Schauspielhaus) en de Heiße Cocktailbar op Kö-Bogen II. Bij Düsseltreff kost een Alt €3."
   },
   {
    "titel": "Beste Glühwein volgens bezoekers",
-   "tekst": "Badische Winzer-Glühwein bij 'Zur Eule' op Kö-Bogen en witte Glühwein van Weingut Engist op de Handwerker-Markt zijn minder zoet dan gewoon. Ook geprezen: de bio-Glühwein van Roncalli."
+   "tekst": "Glühwein van een wijnboer uit Baden bij 'Zur Eule' op Kö-Bogen en witte Glühwein van wijnboer Engist op de Handwerker-Markt zijn minder zoet dan gewoon. Ook geprezen: de bio-Glühwein van Roncalli."
   },
   {
-   "titel": "Eierpunsch en Reibekuchen",
-   "tekst": "Haal Eierpunsch bij Malfertheiner op de Marktplatz, achter het Jan-Wellem-standbeeld. Verse, hete Reibekuchen vind je op de Märchen-Markt (Schadowplatz)."
+   "titel": "Eierpunsch en aardappelkoekjes",
+   "tekst": "Haal Eierpunsch (warme punch met eierlikeur) bij Malfertheiner op de Marktplatz, achter het Jan-Wellem-standbeeld. Verse, hete Reibekuchen (aardappelkoekjes) vind je op de Märchen-Markt (Schadowplatz)."
   },
   {
    "titel": "Neem contant geld mee",
@@ -792,11 +798,11 @@ const DATA = {
   },
   {
    "titel": "Bot is normaal",
-   "tekst": "Een Köbes zit ergens tussen ober en baas in en kan kortaf zijn. Neem het niet persoonlijk, het hoort bij de Brauhaus-cultuur."
+   "tekst": "Een Köbes zit ergens tussen ober en baas in en kan kortaf zijn. Neem het niet persoonlijk, het hoort bij de cultuur van de brouwerijcafés."
   },
   {
-   "titel": "Alleen nu: Füchschen Weihnachtsbier",
-   "tekst": "Brauerei im Füchschen (Ratinger Straße 28) schenkt in de kersttijd een speciaal Weihnachtsbier (5,5%) naar oud recept. Vraag er even naar, want de site noemt geen einddatum."
+   "titel": "Alleen nu: kerstbier bij Füchschen",
+   "tekst": "Brauerei im Füchschen (Ratinger Straße 28) schenkt in de kersttijd een speciaal kerstbier (Weihnachtsbier) (5,5%) naar oud recept. Vraag er even naar, want de site noemt geen einddatum."
   },
   {
    "titel": "Avondwandeling langs de Rijn",
@@ -824,7 +830,7 @@ const DATA = {
   },
   {
    "titel": "Zondag 13 december: winkels dicht",
-   "tekst": "Er is geen koopzondag in het centrum (alleen 29 november was dat). Plan het shoppen op zaterdag; musea en Brauhäuser zijn zondag wel open."
+   "tekst": "Er is geen koopzondag in het centrum (alleen 29 november was dat). Plan het shoppen op zaterdag; musea en brouwerijcafés zijn zondag wel open."
   },
   {
    "titel": "Alleen dit weekend: NachtYard-kersteditie",
@@ -844,7 +850,7 @@ const DATA = {
   },
   {
    "titel": "Tramkaartje",
-   "tekst": "Koop een 24-StundenTicket voor 4 personen, Preisstufe A (heel Düsseldorf). Geldig 24 uur vanaf afstempelen, onbeperkt in bus, tram, U-Bahn en S-Bahn (2e klas). Slim: vrijdag ±17:30 afstempelen (geldig tot za ±17:30), zaterdag ±17:30 een tweede (geldig tot zo ±17:30, dekt ook de nachtrit terug). Koop in de Rheinbahn-, redy- of VRR-app of bij een kaartautomaat; papieren kaart vóór de eerste rit afstempelen. Let op: het '4erTicket' is géén dagkaart maar 4 losse ritten (€15,20)."
+   "tekst": "Koop een 24-uurskaartje voor 4 personen: '24-StundenTicket', prijszone 'Preisstufe A' (heel Düsseldorf). Geldig 24 uur vanaf afstempelen, onbeperkt in bus, tram, metro (U-Bahn) en stoptrein (S-Bahn) (2e klas). Slim: vrijdag ±17:30 afstempelen (geldig tot za ±17:30), zaterdag ±17:30 een tweede (geldig tot zo ±17:30, dekt ook de nachtrit terug). Koop in de Rheinbahn-, redy- of VRR-app of bij een kaartautomaat; papieren kaart vóór de eerste rit afstempelen. Let op: het '4erTicket' is géén dagkaart maar 4 losse ritten (€15,20)."
   }
  ],
  "weer": [
