@@ -20,11 +20,8 @@ const DATA = {
    "zeker": true,
    "reserveren": "Alleen voor groepen vanaf 10 personen: Berg Stübli via online formulier op de site, Wilder Hirsch via info@laturka.de",
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2812%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2812%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(12).jpg",
-    "soort": "plek"
+    "url": "sfeer/promenade.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -47,11 +44,8 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2807%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2807%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(07).jpg",
-    "soort": "plek"
+    "url": "sfeer/marktplatz.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -74,11 +68,8 @@ const DATA = {
    "zeker": true,
    "reserveren": "Niet nodig: kaartjes aan de kassa of vooraf online via https://duesseldorf-riesenrad.ticket.io/",
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2808%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2808%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(08).jpg",
-    "soort": "plek"
+    "url": "sfeer/reuzenrad.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -101,11 +92,8 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/D%C3%BCsseltreff%2C_Weihnachtsmarkt_D%C3%BCsseldorf%2C_Dezember_2024.jpg/500px-D%C3%BCsseltreff%2C_Weihnachtsmarkt_D%C3%BCsseldorf%2C_Dezember_2024.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseltreff,_Weihnachtsmarkt_D%C3%BCsseldorf,_Dezember_2024.jpg",
-    "soort": "plek"
+    "url": "sfeer/sprookjesmarkt.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -128,11 +116,8 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2026.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2026.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2026.jpg",
-    "soort": "plek"
+    "url": "sfeer/koebogen.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -225,7 +210,11 @@ const DATA = {
    "info": "Houten kramen op het voorplein van het roze barokslot (3e Advent), met handgemaakte cadeaus, eten en warme drankjes. Kijk of er die avond een concert of rondleiding in het slot is (los te boeken).",
    "web": "https://www.schloss-benrath.de/weihnachtsmarkt",
    "zeker": true,
-   "reserveren": "Markt niet; concerten en rondleidingen in het slot via https://tickets.schloss-benrath.de"
+   "reserveren": "Markt niet; concerten en rondleidingen in het slot via https://tickets.schloss-benrath.de",
+   "foto": {
+    "url": "sfeer/benrath.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "carlsplatz-markt",
@@ -271,11 +260,8 @@ const DATA = {
    "zeker": true,
    "reserveren": "Eisstock-baan: https://winterwelt-duesseldorf.ticket.io (za 12 en zo 13 dec 11:00 stonden er nog plekken; vr 11 dec stond er niets). Füchschen-Alm-tafel: deg-winterwelt.de/reservieren of reservierung@fuechschen-alm.de (niet verplicht, wel een gegarandeerde plek)",
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Eingang_Eisbahn%2C_D%C3%BCsseldorf%2C_K%C3%B6nigsallee%2C_Dezember_2025.jpg/500px-Eingang_Eisbahn%2C_D%C3%BCsseldorf%2C_K%C3%B6nigsallee%2C_Dezember_2025.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Eingang_Eisbahn,_D%C3%BCsseldorf,_K%C3%B6nigsallee,_Dezember_2025.jpg",
-    "soort": "plek"
+    "url": "sfeer/koeonice.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -296,7 +282,11 @@ const DATA = {
    "info": "Kijk vanaf 168 m over de Altstadt, de Rijn en de MedienHafen (bij helder weer tot de Dom van Keulen); na 20:00 met het goedkopere Late Night-ticket de verlichte stad zien. Drankje in Bar M168, of dineren in QOMO (dan is de uitkijkverdieping gratis); vr en za vanaf 20:00 Sunset Sessions met DJ.",
    "web": "https://rheinturm.de/en",
    "zeker": true,
-   "reserveren": "Niet verplicht: tickets online of ter plekke. QOMO: reservation@qomo-restaurant.com of +49 211 86320018"
+   "reserveren": "Niet verplicht: tickets online of ter plekke. QOMO: reservation@qomo-restaurant.com of +49 211 86320018",
+   "foto": {
+    "url": "sfeer/rheinturm.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "medienhafen-wandeling",
@@ -316,7 +306,11 @@ const DATA = {
    "info": "Loop vanaf de Altstadt ca. 1,5 km langs de Rijnpromenade naar de drie scheve Gehry-torens (staal, baksteen, wit stucwerk) en de gebouwen van Chipperfield en Steven Holl. Fototip: ga vlak voor de Gehry-gebouwen staan en daarna dichter bij het water voor de weerspiegeling. Combineer met de Rheinturm.",
    "web": "https://www.visitduesseldorf.de/en/sights/medienhafen/",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/medienhafen.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "weihnachtszauber-areal-boehler",
@@ -362,11 +356,8 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2811%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2811%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(11).jpg",
-    "soort": "plek"
+    "url": "sfeer/altstadtmarkt.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -389,11 +380,8 @@ const DATA = {
    "zeker": true,
    "reserveren": null,
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2806%29.jpg/500px-Weihnachtsmarkt_D%C3%BCsseldorf%2C_November_2025_%2806%29.jpg",
-    "door": "Kürschner",
-    "licentie": "CC0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:Weihnachtsmarkt_D%C3%BCsseldorf,_November_2025_(06).jpg",
-    "soort": "plek"
+    "url": "sfeer/schadowmarkt.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -559,11 +547,8 @@ const DATA = {
    "zeker": true,
    "reserveren": "Ja: online via de reserveerknop op el-lazo.de (systeem van aleno), tel. +49 211 325423 of info@el-lazo.de. In het weekend vooraf boeken.",
    "foto": {
-    "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/D%C3%BCsseldorf_-_Bolkerstra%C3%9Fe_-_2026.jpg/500px-D%C3%BCsseldorf_-_Bolkerstra%C3%9Fe_-_2026.jpg",
-    "door": "Jorge Franganillo",
-    "licentie": "CC BY 4.0",
-    "pagina": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_-_Bolkerstra%C3%9Fe_-_2026.jpg",
-    "soort": "straat"
+    "url": "sfeer/steakhouse.jpg",
+    "soort": "ai"
    }
   },
   {
@@ -827,7 +812,11 @@ const DATA = {
    "info": "Moderne kunst van de 20e eeuw midden in de Altstadt, op een paar minuten lopen van de markten. Nu met de grote expositie 'Franz Marc' (tot 24 januari 2027).",
    "web": "https://www.kunstsammlung.de",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/k20.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "k21",
@@ -846,7 +835,11 @@ const DATA = {
    "info": "Hedendaagse kunst in het statige Ständehaus aan de Kaiserteich. Nu met 'Thomas Schütte' (tot 11 april 2027); daarna is het een korte wandeling naar de Medienhafen.",
    "web": "https://www.kunstsammlung.de",
    "zeker": true,
-   "reserveren": null
+   "reserveren": null,
+   "foto": {
+    "url": "sfeer/k21.jpg",
+    "soort": "ai"
+   }
   },
   {
    "id": "heinemann",

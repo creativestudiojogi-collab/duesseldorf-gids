@@ -87,10 +87,10 @@ nav button.actief{color:var(--goud)}
 .sfeer{display:block;margin:0 0 6px;color:inherit;text-decoration:none}
 .sfeer img{display:block;width:100%;height:130px;object-fit:cover;border-radius:12px;background:var(--papier)}
 .sfeer small{display:block;font-size:10px;color:var(--zacht);margin-top:2px}
-.fotos{display:flex;gap:6px;overflow-x:auto;margin:6px 0}
+.fotos{display:flex;gap:6px;overflow-x:auto;margin:6px 0;scroll-snap-type:x mandatory}
 .fotos:empty{display:none}
-.fotos img{display:block;width:72px;height:72px;object-fit:cover;border-radius:10px}
-.fotos .foto{position:relative;flex:none}
+.fotos img{display:block;width:100%;height:240px;object-fit:cover;border-radius:12px}
+.fotos .foto{position:relative;flex:0 0 85%;scroll-snap-align:start}.fotos .foto:only-child{flex-basis:100%}
 .fotos .weg{position:absolute;top:3px;right:3px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:0}
 .pin.eigen .nm{background:var(--groen)}
 #plek-knop{position:absolute;top:12px;right:12px;z-index:500;box-shadow:0 2px 6px rgba(0,0,0,.25)}
@@ -317,7 +317,7 @@ async function voegFotoToe(knop, zetId) {
   knop.textContent = oud; knop.disabled = false;
 }
 const eigenFotos = pid => (EXTRA.fotos[pid] || []).map(id =>
-  `<span class="foto"><a href="${fotoUrl(id, 1600)}" target="_blank" rel="noopener"><img src="${fotoUrl(id, 300)}" alt="Foto van ons" loading="lazy"></a><button class="weg" data-wegfoto="${esc(pid)}" data-id="${esc(id)}" aria-label="Foto weghalen">✕</button></span>`).join("");
+  `<span class="foto"><a href="${fotoUrl(id, 1600)}" target="_blank" rel="noopener"><img src="${fotoUrl(id, 1000)}" alt="Foto van ons" loading="lazy"></a><button class="weg" data-wegfoto="${esc(pid)}" data-id="${esc(id)}" aria-label="Foto weghalen">✕</button></span>`).join("");
 // Foto voor iedereen weghalen: eerst uit de app, dan naar de prullenbak van de Drive-map.
 async function wegFoto(fn, id) {
   if (!confirm("Deze foto voor iedereen weghalen?")) return;
